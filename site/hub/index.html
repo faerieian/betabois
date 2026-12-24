@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลังเขาbois Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090a; --bg2:#0f0f11; --panel:#141416; --panel2:#1b1b1e; --line:#2a2a2e; --line2:#3a2414;
+  --text:#f5f5f4; --muted:#a8a29e; --dim:#78716c;
+  --o:#ff6a00; --o2:#ff8a2a; --o3:#ffb067; --glow:rgba(255,106,0,.55);
+  --green:#22c55e; --discord:#5865f2;
+  --cut:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(ellipse 50% 40% at 78% 18%,rgba(255,106,0,.16),transparent 70%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 2px,transparent 2px 14px)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+.ic{width:18px;height:18px;fill:currentColor}
+
+/* HUD side rails */
+.rail-l,.rail-r{position:fixed;top:30%;width:2px;height:40%;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(180deg,var(--line) 0 18px,transparent 18px 30px)}
+.rail-l{left:18px}.rail-r{right:18px}
+@media (max-width:1300px){.rail-l,.rail-r{display:none}}
+
+/* chamfer shapes */
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.cut-r{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(9,9,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;bottom:-1px;width:min(260px,30vw);height:3px;background:linear-gradient(90deg,var(--o),transparent)}
+.nav{display:flex;align-items:stretch;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.45rem;letter-spacing:-.01em;padding-right:26px;position:relative;white-space:nowrap}
+.brand::after{content:"";position:absolute;right:0;top:12px;bottom:-2px;width:2px;background:linear-gradient(var(--o),transparent);transform:skewX(-30deg)}
+.brand img{width:44px;height:42px;object-fit:contain}
+.brand span{background:linear-gradient(180deg,#ffd3a8,var(--o2) 60%,var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;align-items:stretch}
+.tabs a{display:flex;align-items:center;padding:0 14px;font-size:.84rem;font-weight:500;color:var(--muted);letter-spacing:.03em;position:relative;transition:.2s;white-space:nowrap}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:var(--text);background:linear-gradient(180deg,rgba(255,106,0,.18),rgba(255,106,0,.04))}
+.tabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--o);box-shadow:0 0 12px var(--glow)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ibtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:4px;transition:.2s;cursor:pointer}
+.ibtn:hover{color:var(--o);border-color:var(--o)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;font-weight:600;font-size:.88rem;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;border:0;transition:.2s;white-space:nowrap;position:relative}
+.btn-o{background:linear-gradient(180deg,var(--o2),var(--o));color:#fff;box-shadow:0 0 0 1px var(--o2) inset,0 0 24px -4px var(--glow)}
+.btn-o:hover{filter:brightness(1.12);box-shadow:0 0 0 1px var(--o3) inset,0 0 34px -2px var(--glow)}
+.btn-g{background:rgba(255,106,0,.06);color:var(--text);box-shadow:0 0 0 1px var(--o) inset}
+.btn-g:hover{background:rgba(255,106,0,.16)}
+.btn-g em,.btn-o em{font-style:normal;color:var(--o2)}
+.btn-o em{color:#ffe1c4}
+.btn-sm{padding:8px 14px;font-size:.78rem}
+.burger{display:none}
+@media (max-width:1100px){.tools .soc{display:none}}
+@media (max-width:920px){
+  .tabs{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .tabs.open{display:flex}.tabs a{padding:14px 20px}
+  .burger{display:grid}.hide-m{display:none!important}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:48px 0 16px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.hero h1{line-height:1.08;font-weight:700}
+.hero .l1{display:block;font-size:clamp(2.6rem,5.6vw,4.4rem);background:linear-gradient(180deg,#ffd9b3,var(--o2) 55%,var(--o));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,106,0,.35))}
+.hero .l2{display:block;white-space:nowrap;font-size:clamp(1.7rem,3.9vw,3.2rem);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px}
+.hero .l3{display:block;font-size:clamp(1.5rem,3.4vw,2.6rem);margin-top:6px}
+.hero .l3 b{color:var(--o);font-weight:700}
+.hero p{color:var(--muted);font-size:1.08rem;margin-top:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:5px 12px;border:1px solid #4a4a50;color:#d6d3d1;position:relative;background:rgba(255,255,255,.02)}
+.chip::before,.chip::after{content:"";position:absolute;width:6px;height:6px;border-color:var(--o);border-style:solid}
+.chip::before{top:-1px;left:-1px;border-width:1px 0 0 1px}.chip::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.art{position:relative;margin-right:-60px}
+.art img{width:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);mask-composite:intersect;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.art .swap-note{position:absolute;left:12%;bottom:6%;font-size:.7rem;color:var(--dim);background:rgba(0,0,0,.6);padding:2px 8px;border:1px dashed var(--dim)}
+.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--o2);box-shadow:0 0 6px var(--o);pointer-events:none;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-260px) translateX(30px);opacity:0}}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr}.art{margin:0 -16px;order:-1}.hero{padding-top:24px}}
+
+/* ---------- Section heads ---------- */
+section{padding:44px 0}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sh h2{font-size:clamp(1.2rem,2.4vw,1.55rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.sh h2 .n{color:var(--o)}
+.sh h2 .th{color:var(--o2);text-transform:none}
+.sh .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--o),var(--line) 30%,transparent);position:relative}
+.sh .more{font-size:.8rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.sh .more:hover{color:var(--o)}
+@media (max-width:600px){.sh h2{white-space:normal}}
+
+/* ---------- Drop cards ---------- */
+.drops{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.drop{position:relative;cursor:pointer;background:var(--panel);transition:transform .25s}
+.drop .frame{position:relative;aspect-ratio:16/9;overflow:hidden;--cut:16px}
+.drop img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.drop:hover img{transform:scale(1.06)}
+.drop .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.92));pointer-events:none}
+.drop .ol{position:absolute;inset:0;--cut:16px;pointer-events:none;box-shadow:0 0 0 1px #3f3f46 inset;transition:.25s}
+.drop:hover .ol,.drop.hot .ol{box-shadow:0 0 0 2px var(--o) inset}
+.drop.hot{filter:drop-shadow(0 0 18px rgba(255,106,0,.35))}
+.drop:hover{transform:translateY(-4px)}
+.drop .info{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.drop h3{font-size:.98rem;font-weight:600;text-transform:uppercase;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;gap:6px;font-size:.78rem;color:#a8a29e;margin-top:4px}
+.meta .ic{width:12px;height:12px}
+.badge{position:absolute;top:10px;right:10px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:3px 9px;text-transform:uppercase}
+.b-mem{background:var(--green);color:#03170a}
+.b-new,.b-trend{background:rgba(0,0,0,.65);color:var(--o2);box-shadow:0 0 0 1px var(--o) inset}
+.b-new::before,.b-trend::before{content:"[ "}
+.dur{position:absolute;right:12px;bottom:12px;z-index:2;font-size:.75rem;font-weight:600;background:rgba(0,0,0,.75);padding:1px 6px}
+.drop .under{position:absolute;left:0;bottom:-6px;height:3px;width:55%;background:var(--o);box-shadow:0 0 12px var(--glow);opacity:0;transition:.25s}
+.drop:hover .under,.drop.hot .under{opacity:1}
+@media (max-width:920px){.drops{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.drops{grid-template-columns:1fr}}
+
+/* ---------- Stats bar ---------- */
+.statbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--bg2),#120b06 60%,var(--bg2))}
+.statbar .wrap{display:flex;align-items:center;gap:22px;min-height:84px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.st{display:flex;align-items:center;gap:12px}
+.st .sq{width:38px;height:38px;display:grid;place-items:center;background:rgba(255,106,0,.12);color:var(--o);box-shadow:0 0 0 1px var(--line2) inset}
+.st .sq.dc{background:rgba(88,101,242,.18);color:#a5adff}
+.st b{display:block;font-size:1.25rem;line-height:1.1}
+.st small{display:block;font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.st .av{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line)}
+.vsep{width:1px;height:36px;background:var(--line)}
+.statbar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn-br{background:transparent;color:var(--o2);box-shadow:0 0 0 1px var(--o) inset;padding:9px 16px}
+.btn-br::before{content:"[ "}.btn-br::after{content:" ]"}
+.btn-br:hover{background:rgba(255,106,0,.12)}
+@media (max-width:920px){.vsep{display:none}.statbar .wrap{gap:18px 24px}.statbar .end{margin-left:0}}
+
+/* ---------- Content hub ---------- */
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ft{padding:8px 16px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--panel);color:var(--muted);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer;border:0;--cut:8px}
+.ft:hover{color:var(--text)}
+.ft.on{background:rgba(255,106,0,.14);color:var(--o2);box-shadow:0 0 0 1px var(--o) inset}
+.search{margin-left:auto;min-width:220px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);outline:none;font-size:.88rem}
+.search:focus{border-color:var(--o)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid .drop h3{font-size:.86rem}
+.drop.short .frame{aspect-ratio:9/16}
+.grid.sgrid{grid-template-columns:repeat(5,1fr)}
+.srail{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.srail .drop{flex:none;width:190px;scroll-snap-align:start}
+.srail .drop h3{font-size:.8rem}
+.srail::-webkit-scrollbar{height:6px}.srail::-webkit-scrollbar-thumb{background:var(--line)}
+@media (max-width:720px){.grid.sgrid{grid-template-columns:1fr 1fr}}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim);border:1px dashed var(--line)}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.grid{grid-template-columns:1fr 1fr}.search{margin-left:0;width:100%}}
+
+/* ---------- Community ---------- */
+.comm{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
+.dcard{padding:28px;background:linear-gradient(135deg,rgba(88,101,242,.22),var(--panel) 60%);box-shadow:0 0 0 1px rgba(88,101,242,.4) inset;--cut:18px}
+.dcard h3{font-size:1.5rem;text-transform:uppercase;margin:12px 0 6px}
+.dcard p{color:var(--muted)}
+.btn-dc{background:var(--discord);color:#fff;margin-top:18px}
+.btn-dc:hover{filter:brightness(1.15)}
+.sched{background:var(--panel);box-shadow:0 0 0 1px var(--line) inset;padding:8px 0;--cut:18px}
+.srow{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.shead b{font-size:.8rem;letter-spacing:.08em;color:var(--dim)}
+.shead a{font-size:.75rem;color:var(--muted)}.shead a:hover{color:var(--o)}
+.srow .d{font-weight:700;color:var(--o2);font-size:.9rem}
+.srow .d small{display:block;color:var(--dim);font-weight:400}
+.srow .t{font-size:.92rem}
+.srow .t small{display:block;color:var(--dim)}
+.onair{font-size:.7rem;font-weight:700;padding:3px 8px;letter-spacing:.05em}
+.onair.live{background:#dc2626;color:#fff;animation:blink 1.2s infinite}
+.onair.soon{color:var(--o2);box-shadow:0 0 0 1px var(--o) inset}
+.onair.done{color:var(--dim);box-shadow:0 0 0 1px var(--line) inset}
+@keyframes blink{50%{opacity:.55}}
+@media (max-width:920px){.comm{grid-template-columns:1fr}}
+@media (max-width:520px){.srow{grid-template-columns:1fr auto}.srow .d{grid-column:1/-1}}
+
+/* ---------- Merch ---------- */
+.merch{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{background:var(--panel);box-shadow:0 0 0 1px var(--line) inset;--cut:14px;transition:.25s}
+.item:hover{box-shadow:0 0 0 1px var(--o) inset;transform:translateY(-3px)}
+.item .pic{aspect-ratio:1;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 50% 40%,rgba(255,106,0,.18),transparent 65%),repeating-linear-gradient(45deg,#141416 0 10px,#17171a 10px 20px)}
+.item .b{padding:14px 16px}
+.item h4{font-size:.95rem}
+.item .pr{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.item .pr b{color:var(--o2)}
+@media (max-width:920px){.merch{grid-template-columns:1fr 1fr}}
+
+/* ---------- Team ---------- */
+.team{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:16px}
+.mem{background:var(--panel);box-shadow:0 0 0 1px var(--line) inset;padding:22px;--cut:14px;display:flex;flex-direction:column;gap:6px}
+.mem.lead{background:linear-gradient(135deg,rgba(255,106,0,.16),var(--panel) 65%);box-shadow:0 0 0 1px var(--o) inset}
+.mem .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--o);background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:1.4rem;color:var(--o)}
+.mem b{font-size:1.05rem;margin-top:6px}
+.mem small{color:var(--o2);font-weight:600;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+.mem p{color:var(--muted);font-size:.86rem}
+@media (max-width:920px){.team{grid-template-columns:1fr 1fr}.mem.lead{grid-column:1/-1}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:16px 0;font-size:.72rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a:hover{color:var(--o)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.mbox{width:min(980px,100%);background:var(--bg2);box-shadow:0 0 0 1px var(--o) inset,0 0 60px -10px var(--glow);--cut:18px}
+.mbox.v{width:min(380px,100%)}
+.mbox .fr{aspect-ratio:16/9;background:#000}
+.mbox.v .fr{aspect-ratio:9/16;max-height:80vh}
+.mbox iframe{width:100%;height:100%;border:0;display:block}
+.mbox .mb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,90px);background:var(--o);color:#000;padding:10px 20px;font-weight:600;z-index:200;transition:.3s}
+.toast.show{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="rail-l"></div><div class="rail-r"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.6 1.5V6.8a4.7 4.7 0 0 1-4.6-4.8z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM9 13c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5zm7.5 0c-.6 0-1.2.1-1.8.2A6 6 0 0 1 19 18v2h4v-2c0-2.8-3.4-5-6.5-5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.3 8.4 1 12c1.3 3.6 5.5 7 11 7s9.7-3.4 11-7c-1.3-3.6-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol>
+  <symbol id="i-vid" viewBox="0 0 24 24"><path d="M3 5h13a2 2 0 0 1 2 2v2.5l4-3v11l-4-3V17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.5 2-1 1.7L11 12.7V7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
+</svg>
+
+<!-- ================= Header ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="assets/logo.png" alt=""><span>หลังเขาbois</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#top" data-sec="top" class="on">MAIN HUB</a>
+      <a href="#hub" data-filter="esports">ESPORTS</a>
+      <a href="#hub" data-filter="anime">ANIME &amp; CULTURE</a>
+      <a href="#community" data-sec="community">COMMUNITY</a>
+      <a href="#merch" data-sec="merch">MERCH / LOOTBAR</a>
+      <a href="#team" data-sec="team">ABOUT TEAM</a>
+    </nav>
+    <div class="tools">
+      <button class="ibtn hide-m" title="ค้นหา" onclick="focusSearch()"><svg class="ic"><use href="#i-search"/></svg></button>
+      <a class="ibtn soc" href="https://www.youtube.com/@langkhaobois" target="_blank" rel="noopener" title="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
+      <a class="ibtn soc" href="#" data-link="discord" title="Discord"><svg class="ic"><use href="#i-dc"/></svg></a>
+      <a class="ibtn soc" href="#" data-link="tiktok" title="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a>
+      <a class="ibtn soc" href="#" data-link="facebook" title="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
+      <a class="btn btn-o btn-sm cut hide-m" href="#" data-link="discord"><svg class="ic"><use href="#i-dc"/></svg>JOIN DISCORD <em>// COMMUNITY</em></a>
+      <button class="ibtn burger" onclick="document.getElementById('tabs').classList.toggle('open')"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>
+        <span class="l1">หลังเขาbois</span>
+        <span class="l2">Passion never dies.</span>
+        <span class="l3"><b>//</b> ทำ Content สนอง Passion</span>
+      </h1>
+      <p>เมื่อความหลงใหลขับเคลื่อนชีวิต - Esports • Game • J-Culture • Anime</p>
+      <div class="chips"><span class="chip">ESPORTS</span><span class="chip">GAME</span><span class="chip">J-CULTURE</span><span class="chip">ANIME</span></div>
+      <div class="cta">
+        <a class="btn btn-o cut" href="#drops"><svg class="ic"><use href="#i-play"/></svg>Watch latest content</a>
+        <a class="btn btn-g cut" href="#" data-link="discord">Enter the Discord <em>// <span data-stat="discord">17K+</span> members</em></a>
+      </div>
+    </div>
+    <div class="art" id="art">
+      <img src="assets/hero-art.jpg" alt="หลังเขาbois mascot">
+      <span class="swap-note">ภาพชั่วคราว — แทนด้วยไฟล์ต้นฉบับความละเอียดสูง</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 Recent drops ================= -->
+<section id="drops" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sh"><h2><span class="n">01 /</span> Recent drops <span class="th">// ผลงานล่าสุด</span></h2><div class="ln"></div></div>
+    <div class="drops" id="dropsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= Stats bar ================= -->
+<div class="statbar">
+  <div class="wrap">
+    <div class="st"><img class="av" src="assets/avatar.png" alt=""><div><small>Creator profile:</small><b style="font-size:1rem">LightFuryLF &amp; ทีมงานหลังเขา</b></div></div>
+    <div class="vsep"></div>
+    <div class="st"><div class="sq cut"><svg class="ic"><use href="#i-users"/></svg></div><div><b data-stat="subs">17.2K</b><small>Passionate subscribers</small></div></div>
+    <div class="st"><div class="sq cut"><svg class="ic"><use href="#i-eye"/></svg></div><div><b data-stat="views">9.1M+</b><small>Total views</small></div></div>
+    <div class="st"><div class="sq cut"><svg class="ic"><use href="#i-vid"/></svg></div><div><b data-stat="videos">700+</b><small>Videos</small></div></div>
+    <div class="vsep"></div>
+    <a class="st" href="#" data-link="discord"><div class="sq dc cut"><svg class="ic"><use href="#i-dc"/></svg></div><div><small>Discord hub:</small><b style="font-size:1rem">JOIN THE BOIS</b></div></a>
+    <div class="end">
+      <a class="btn btn-br btn-sm" href="#merch">Support via Lootbar</a>
+      <a class="ibtn" href="https://www.youtube.com/@langkhaobois" target="_blank" rel="noopener"><svg class="ic"><use href="#i-yt"/></svg></a>
+      <a class="ibtn" href="#" data-link="tiktok"><svg class="ic"><use href="#i-tt"/></svg></a>
+      <a class="ibtn" href="#" data-link="facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 02 Content hub ================= -->
+<section id="hub">
+  <div class="wrap">
+    <div class="sh"><h2><span class="n">02 /</span> Content hub <span class="th">// คลังคอนเทนต์</span></h2><div class="ln"></div>
+      <a class="more" href="https://www.youtube.com/@langkhaobois/videos" target="_blank" rel="noopener">ดูทั้งหมดบน YouTube ↗</a></div>
+    <div class="ftabs" id="ftabs"></div>
+    <div class="grid" id="grid"></div>
+    <div id="shortsWrap" style="margin-top:28px">
+      <div class="sh" style="margin-bottom:14px"><h2 style="font-size:1rem"><span class="n">//</span> Shorts</h2><div class="ln"></div><a class="more" href="#hub" onclick="setFilter('short')">ดูทั้งหมด</a></div>
+      <div class="srail" id="shortsRail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 Community ================= -->
+<section id="community">
+  <div class="wrap">
+    <div class="sh"><h2><span class="n">03 /</span> Community <span class="th">// ตารางไลฟ์ & Discord</span></h2><div class="ln"></div></div>
+    <div class="comm">
+      <div class="dcard cut reveal">
+        <svg class="ic" style="width:40px;height:40px;color:#a5adff"><use href="#i-dc"/></svg>
+        <h3>Join the bois</h3>
+        <p>พื้นที่ของคนหลงใหลเกม อนิเมะ และ Esports เหมือนกัน คุยเรื่องแพตช์ใหม่ ซีซันใหม่ แจ้งเตือนไลฟ์ และกิจกรรมโหวตประจำปี</p>
+        <a class="btn btn-dc cut" href="#" data-link="discord"><svg class="ic"><use href="#i-dc"/></svg>Enter the Discord</a>
+        <a class="btn btn-g cut" style="margin-top:10px" href="https://langkhaobois.github.io/langkhaobois_anime_award/" target="_blank" rel="noopener">🏆 Anime Award โหวตท้ายปี ↗</a>
+      </div>
+      <div class="sched cut reveal" id="sched"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 Merch ================= -->
+<section id="merch">
+  <div class="wrap">
+    <div class="sh"><h2><span class="n">04 /</span> Merch / Lootbar <span class="th">// สนับสนุนช่อง</span></h2><div class="ln"></div></div>
+    <div class="merch">
+      <div class="item cut reveal"><div class="pic">👕</div><div class="b"><h4>เสื้อ BOIS — Passion Edition</h4><div class="pr"><span>เร็ว ๆ นี้</span><b>฿—</b></div></div></div>
+      <div class="item cut reveal"><div class="pic">🧢</div><div class="b"><h4>หมวก หลังเขา Mountain</h4><div class="pr"><span>เร็ว ๆ นี้</span><b>฿—</b></div></div></div>
+      <div class="item cut reveal"><div class="pic">🏷️</div><div class="b"><h4>สติกเกอร์ / พวงกุญแจ</h4><div class="pr"><span>เร็ว ๆ นี้</span><b>฿—</b></div></div></div>
+      <div class="item cut reveal"><div class="pic">💎</div><div class="b"><h4>YouTube Membership</h4><div class="pr"><span>Members first</span><a class="btn btn-br btn-sm" href="https://www.youtube.com/@langkhaobois/join" target="_blank" rel="noopener">Join</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 Team ================= -->
+<section id="team">
+  <div class="wrap">
+    <div class="sh"><h2><span class="n">05 /</span> About team <span class="th">// ทีมงานหลังเขา</span></h2><div class="ln"></div>
+      <a class="more" href="../?fx=0#/about">Media kit / ร่วมงาน ↗</a></div>
+    <div class="team">
+      <div class="mem lead cut reveal"><img class="ph" src="assets/avatar.png" alt=""><small>Creator</small><b>LightFuryLF</b>
+        <p>ทำ content สนอง passion เพราะเราเชื่อว่าชีวิตต้องมี passion หล่อเลี้ยง และ content ที่ดีต้องออกมาจากใจ</p></div>
+      <div class="mem cut reveal"><div class="ph">?</div><small>Editor</small><b>ชื่อทีมงาน</b><p>ตัดต่อคลิปและ Shorts</p></div>
+      <div class="mem cut reveal"><div class="ph">?</div><small>Esports</small><b>ชื่อทีมงาน</b><p>ดูแลคอนเทนต์ Esports</p></div>
+      <div class="mem cut reveal"><div class="ph">?</div><small>Community</small><b>ชื่อทีมงาน</b><p>ดูแล Discord และกิจกรรม</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Langkhaobois digital hub // connect:
+      <a href="https://www.youtube.com/@langkhaobois" target="_blank" rel="noopener">YouTube</a> •
+      <a href="#" data-link="discord">Discord</a> • <a href="#" data-link="tiktok">TikTok</a> •
+      <a href="#" data-link="facebook">Facebook</a> • <a href="#merch">Lootbar</a></span>
+    <span>© 2026 Langkhaobois. All rights reserved. For the love of passion.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox cut" id="mbox"><div class="fr" id="fr"></div>
+    <div class="mb"><b id="mt" style="font-size:.95rem"></b><button class="btn btn-g btn-sm cut" onclick="closeModal()">ปิด ✕</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= ตั้งค่า (แก้ตรงนี้) ================= */
+const LINKS = { discord:'', tiktok:'', facebook:'' };   // ใส่ลิงก์จริง เช่น 'https://discord.gg/xxxx'
+const STATS = { subs:'17.2K', views:'9.1M+', videos:'700+', discord:'17K+' };   // ตัวเลขจาก mockup — ตรวจกับของจริง
+const DROP_BADGES = ['b-mem','b-new','b-trend'];   // ป้ายของการ์ด 3 ใบแรก
+const BADGE_TXT = {'b-mem':'⊕ Members first','b-new':'Latest','b-trend':'Trending'};
+
+/* คลิปเริ่มต้น (จริงจากช่อง) — ถ้าเคยแก้ในหลังบ้านของ index.html บน browser เดียวกัน จะใช้ข้อมูลนั้นแทน */
+const SEED = [
+  {title:'Avengers: Doomsday คะแนน 2 Doom Burger? | มีสปอย',cat:'talk',type:'video',yt:'YSZiaAY_5CE',date:'2026-12-18'},
+  {title:'จัด Tier Anime 2026 ทุกเรื่องที่เราดู เข้มๆยาวๆสไตล์หลังเขา',cat:'anime',type:'video',yt:'sYAdfEpNbIU',date:'2026-12-21'},
+  {title:'มือใหม่ Nikke ครั้งแรก! คนดูโหวตอยากให้ผมมาลอง จะผ่านหรือจะ drop',cat:'game',type:'video',yt:'MLsxYRuIkpc',date:'2026-12-21'},
+  {title:'🔴วันนี้ Aha ทำอะไรว่ะ ?? (Honkai: Star Rail x Zzz เนื้อเรื่อง 4.8)',cat:'game',type:'video',yt:'iyEuGRH7LV8',date:'2026-12-22'},
+  {title:'คุยดราม่า กกน. Silver Palace (เนื้อเรื่องไม่ได้เล่น)',cat:'game',type:'video',yt:'iu6gdvbk-rY',date:'2026-12-21'},
+  {title:'โหวตเมะที่สุดแห่งปี | ดูผลโหวตเกมของช่อง',cat:'anime',type:'clip',yt:'HDPSy8MW5HY',date:'2026-12-21'},
+  {title:'Uwufufu คุยเพลง ost เกมเก่าๆ',cat:'game',type:'clip',yt:'XaDt5oHQrTw',date:'2026-12-19'},
+  {title:'สาวม้าที่ผมไม่อาจเข้าใจชุดได้ #umamusume',cat:'game',type:'short',yt:'wjD0Hh15W9A',date:'2026-12-22'},
+  {title:'ถุงน่องนั้น จำเป็นต่อเนื้อเรื่อง #umamusume',cat:'game',type:'short',yt:'09f2FNmsbaE',date:'2026-12-21'},
+  {title:'ผู้ชายก็ไม่ได้ชอบที่ ZZZ ขายกูนกันทุกคน',cat:'game',type:'short',yt:'fGWiZz7Wz6Q',date:'2026-12-20'},
+  {title:'วิถีทำลายสุดแอ็คของไอเซ็น #bleach',cat:'anime',type:'short',yt:'NlegI5TVKk0',date:'2026-12-19'},
+  {title:'ใครคือคนดำสุดแกร่งใน Bleach?',cat:'anime',type:'short',yt:'ARrUSJbWbG0',date:'2026-12-18'},
+  {title:'รู้จักเซเลบี้ใน 1 นาที #pokemon',cat:'game',type:'short',yt:'WnrtCscAhgw',date:'2026-12-16'},
+];
+const DROP_ORDER = ['YSZiaAY_5CE','sYAdfEpNbIU','MLsxYRuIkpc'];   // 3 คลิปเด่นใน Recent drops (ว่าง = ใช้ 3 คลิปล่าสุด)
+
+/* ตารางไลฟ์ — เพิ่ม/แก้ตรงนี้ (วันที่ YYYY-MM-DD, เวลา HH:MM แบบ 24 ชม.) แสดงเฉพาะไลฟ์ที่ยังไม่จบ สูงสุด 6 รายการ */
+const LIVE = [
+  {date:'2026-12-25', start:'20:00', end:'23:00', title:'ไลฟ์คริสต์มาส เล่นเกมกับคนดู', name:'LightFuryLF'},
+  {date:'2026-12-31', start:'22:00', end:'00:30', title:'Countdown ปีใหม่ + ประกาศผล Anime Award', name:'ทีมงานหลังเขา'},
+];
+
+const CATS = {all:'All', esports:'Esports', game:'Game', anime:'Anime & J-Culture', talk:'Talk', short:'Shorts'};
+
+/* ================= Data ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ytId = v => { if(!v) return ''; const m=String(v).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(v)?v:'') };
+let shared = null;
+const CONTENT = (shared && shared.content ? shared.content : SEED).filter(c=>c.type!=='post' && ytId(c.yt)).map((c,i)=>({...c,_i:i,vid:ytId(c.yt)}));
+const SCHEDULE = shared && shared.schedule ? shared.schedule : LIVE;
+const ago = d => { const n=Math.round((Date.now()-new Date(d+'T12:00'))/864e5); return n<=0?'today':n===1?'1d ago':n<7?n+'d ago':n<30?Math.floor(n/7)+'w ago':Math.floor(n/30)+'mo ago' };
+const byDate = (a,b) => b.date.localeCompare(a.date);
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800) }
+
+/* ================= Links & stats ================= */
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const url = LINKS[a.dataset.link];
+  if(url){ a.href=url; a.target='_blank'; a.rel='noopener' }
+  else a.addEventListener('click',e=>{ e.preventDefault(); toast('ยังไม่ได้ใส่ลิงก์ '+a.dataset.link) });
+});
+document.querySelectorAll('[data-stat]').forEach(el=>{ if(STATS[el.dataset.stat]) el.textContent=STATS[el.dataset.stat] });
+
+/* ================= Cards ================= */
+function card(c, badge, hot){
+  return `<article class="drop ${c.type==='short'?'short':''} ${hot?'hot':''}" onclick="play(${c._i})">
+    <div class="frame cut"><img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy"></div>
+    <div class="ol cut"></div>
+    ${badge?`<span class="badge ${badge}">${BADGE_TXT[badge]}</span>`:''}
+    <div class="info"><h3>${esc(c.title)}</h3>
+      <div class="meta">@langkhaobois • <svg class="ic"><use href="#i-clock"/></svg> ${ago(c.date)} • ${esc(CATS[c.cat]||'')}</div></div>
+    <div class="under"></div></article>`;
+}
+function renderDrops(){
+  let list = DROP_ORDER.map(id=>CONTENT.find(c=>c.vid===id)).filter(Boolean);
+  if(list.length<3) list = [...list, ...CONTENT.filter(c=>c.type!=='short' && !list.includes(c)).sort(byDate)].slice(0,3);
+  $('#dropsGrid').innerHTML = list.map((c,i)=>card(c, DROP_BADGES[i], i===0)).join('');
+}
+let filter='all', q='';
+function renderHub(){
+  $('#ftabs').innerHTML = Object.entries(CATS).map(([k,v])=>`<button class="ft cut ${filter===k?'on':''}" onclick="setFilter('${k}')">${v}</button>`).join('')
+    + `<input class="search" id="search" placeholder="ค้นหาคอนเทนต์..." value="${esc(q)}">`;
+  $('#search').oninput = e=>{ q=e.target.value; drawGrid() };
+  drawGrid();
+}
+function drawGrid(){
+  const s=q.trim().toLowerCase();
+  const match = c => (!s || c.title.toLowerCase().includes(s));
+  const isShort = filter==='short';
+  const list = CONTENT.filter(c=> match(c) && (isShort ? c.type==='short' : c.type!=='short' && (filter==='all' || c.cat===filter))).sort(byDate);
+  $('#grid').classList.toggle('sgrid', isShort);
+  $('#grid').innerHTML = list.length ? list.map(c=>card(c)).join('') : `<div class="empty">${filter==='esports'?'คอนเทนต์ Esports กำลังมา — stay tuned //':'ไม่พบคอนเทนต์'}</div>`;
+  const shorts = filter==='all' ? CONTENT.filter(c=>c.type==='short' && match(c)).sort(byDate) : [];
+  $('#shortsWrap').hidden = !shorts.length;
+  $('#shortsRail').innerHTML = shorts.map(c=>card(c)).join('');
+}
+function setFilter(k){ filter=k; renderHub() }
+function focusSearch(){ $('#hub').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#search').focus(),500) }
+
+/* ================= Schedule ================= */
+function status(r){ const n=new Date(), s=new Date(`${r.date}T${r.start}`), e=new Date(`${r.date}T${r.end}`); if(e<s) e.setDate(e.getDate()+1); return n>=s&&n<=e?'live':n<s?'soon':'done' }
+function renderSched(){
+  const today = new Date().toISOString().slice(0,10);
+  const rows = SCHEDULE.filter(r=>r.date>=today || status(r)==='live').sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,6);
+  const L = {live:'● ON AIR',soon:'UPCOMING',done:'ENDED'};
+  $('#sched').innerHTML = `<div class="shead"><b>LIVE SCHEDULE // ตารางไลฟ์</b></div>` +
+    (rows.length ? rows.map(r=>{ const st=status(r), d=new Date(r.date+'T00:00');
+      return `<div class="srow"><div class="d">${d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}<small>${esc(r.start)}–${esc(r.end)}</small></div>
+        <div class="t">${esc(r.title)}<small>${esc(r.name)}</small></div><span class="onair ${st}">${L[st]}</span></div>` }).join('')
+      : `<div class="srow"><div class="t" style="grid-column:1/-1;color:var(--dim)">ยังไม่มีตารางไลฟ์เร็ว ๆ นี้ — ติดตามประกาศใน Discord //</div></div>`);
+}
+
+/* ================= Modal ================= */
+function play(i){
+  const c = CONTENT.find(x=>x._i===i); if(!c) return;
+  $('#mbox').classList.toggle('v', c.type==='short');
+  $('#fr').innerHTML = `<iframe src="https://www.youtube.com/embed/${c.vid}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('#mt').textContent = c.title; $('#modal').classList.add('open');
+}
+function closeModal(){ $('#modal').classList.remove('open'); $('#fr').innerHTML='' }
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal() });
+
+/* ================= Nav ================= */
+document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>{
+  if(a.dataset.filter) setFilter(a.dataset.filter);
+  document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on',x===a));
+  $('#tabs').classList.remove('open');
+}));
+const secs = ['top','hub','community','merch','team'].map(id=>document.getElementById(id));
+addEventListener('scroll', ()=>{
+  let cur='top'; secs.forEach(s=>{ if(s.getBoundingClientRect().top < 140) cur=s.id });
+  document.querySelectorAll('.tabs a').forEach(a=>{
+    const k = a.dataset.sec || (a.dataset.filter===filter ? 'hub' : null);
+    a.classList.toggle('on', k===cur);
+  });
+}, {passive:true});
+
+/* ================= FX ================= */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const art=$('#art');
+  for(let i=0;i<18;i++){ const e=document.createElement('span'); e.className='ember';
+    e.style.left=(10+Math.random()*80)+'%'; e.style.top=(40+Math.random()*55)+'%';
+    e.style.animationDuration=(3+Math.random()*4)+'s'; e.style.animationDelay=(-Math.random()*6)+'s'; art.appendChild(e) }
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+renderDrops(); renderHub(); renderSched();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: langkhaobois-web
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./site
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow

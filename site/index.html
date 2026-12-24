@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลังเขาbois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --bg2:#121214; --card:#18181b; --card2:#202024; --line:#2a2a30;
+  --text:#f4f4f5; --muted:#a1a1aa; --dim:#71717a;
+  --orange:#ff7a1a; --orange2:#ff9a3d; --orange-soft:rgba(255,122,26,.12);
+  --red:#ef4444; --green:#22c55e;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+section{padding:72px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.eyebrow{color:var(--orange);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.25}
+.muted{color:var(--muted)}
+
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ff4d00);display:grid;place-items:center;color:#000;font-weight:800}
+.logo span b{color:var(--orange)}
+.menu{display:flex;gap:4px}
+.menu a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:500;transition:.2s}
+.menu a:hover{color:var(--text);background:var(--card)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:var(--orange);color:var(--orange)}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#0b0b0c}
+.btn-primary:hover{background:var(--orange2);color:#0b0b0c}
+.btn-sm{padding:6px 12px;font-size:.85rem}
+.burger{display:none}
+@media (max-width:860px){
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  .menu.open{display:flex}
+  .burger{display:inline-flex}
+  .hide-m{display:none}
+}
+
+/* ---------- Live ticker ---------- */
+.live-bar{background:linear-gradient(90deg,#2a1203,#1a0d05);border-bottom:1px solid #3a1d08;font-size:.9rem}
+.live-bar .wrap{display:flex;align-items:center;gap:12px;min-height:40px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:pulse 1.6s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -100px auto auto;width:600px;height:600px;background:radial-gradient(circle,rgba(255,122,26,.25),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;font-weight:700;margin:12px 0 16px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:520px}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stats{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.6rem;color:var(--text)}
+.stats span{color:var(--dim);font-size:.85rem}
+.featured{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 80px -30px rgba(255,122,26,.35)}
+.featured .thumb{aspect-ratio:16/9}
+.featured .meta{padding:16px 18px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* ---------- Thumbs ---------- */
+.thumb{position:relative;background:linear-gradient(135deg,#26170c,#121214);overflow:hidden;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.thumb:hover img{transform:scale(1.05)}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;opacity:.5}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.2s;background:rgba(0,0,0,.35)}
+.thumb:hover .play{opacity:1}
+.play i{width:56px;height:56px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#000;font-style:normal;font-size:1.2rem}
+.badge{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+.tag{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+.tag.o{background:var(--orange);color:#000;border-color:var(--orange)}
+
+/* ---------- Live table ---------- */
+.week{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.day{flex:none;min-width:76px;text-align:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.2s}
+.day small{display:block;color:var(--dim);font-size:.75rem}
+.day b{font-size:1.1rem}
+.day.active{border-color:var(--orange);background:var(--orange-soft)}
+.day.active b{color:var(--orange)}
+.day.has::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--orange);margin:4px auto 0}
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.8rem;color:var(--dim);font-weight:600;background:var(--bg2);text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+tr.is-live{background:linear-gradient(90deg,rgba(239,68,68,.12),transparent)}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#7c2d12);display:grid;place-items:center;font-weight:700;color:#000;flex:none}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st-live{background:rgba(239,68,68,.15);color:#fca5a5}
+.st-soon{background:var(--orange-soft);color:var(--orange2)}
+.st-done{background:#26262b;color:var(--dim)}
+.empty{padding:40px;text-align:center;color:var(--dim)}
+@media (max-width:720px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:4px 0}
+  td[data-l]::before{content:attr(data-l)" · ";color:var(--dim);font-size:.8rem}
+}
+
+/* ---------- Content ---------- */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:.9rem;transition:.2s}
+.chip:hover{border-color:var(--orange)}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#000}
+.search{flex:1;min-width:200px;max-width:320px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);outline:none}
+.search:focus{border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:#3a3a42}
+.card .thumb{aspect-ratio:16/9}
+.card.short .thumb{aspect-ratio:9/16;max-height:420px}
+.card.post .thumb{aspect-ratio:4/3}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1rem;font-weight:600;line-height:1.4}
+.card p{font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--dim);font-size:.8rem;padding-top:6px}
+
+/* Shorts rail */
+.rail{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.rail .card{flex:none;width:200px;scroll-snap-align:start}
+.rail .card .thumb{aspect-ratio:9/16}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-visual{aspect-ratio:4/3;border-radius:var(--radius);border:1px dashed #3a3a42;background:repeating-linear-gradient(45deg,#141416 0 14px,#18181b 14px 28px);display:grid;place-items:center;color:var(--dim)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.value{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.value b{display:block;color:var(--orange);font-size:1.3rem;margin-bottom:4px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:48px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+.member .avatar{width:84px;height:84px;font-size:1.8rem;margin:0 auto 14px}
+.member small{color:var(--orange);font-weight:600}
+.member p{color:var(--muted);font-size:.85rem;margin-top:8px}
+.socials{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.socials a{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.75rem;color:var(--muted)}
+.socials a:hover{border-color:var(--orange);color:var(--orange)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.values{grid-template-columns:1fr}}
+
+/* ---------- CTA / Footer ---------- */
+.cta{background:linear-gradient(135deg,#ff7a1a,#ff4d00);border-radius:20px;padding:40px;color:#0b0b0c;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{color:#0b0b0c}
+.cta .btn{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--dim);font-size:.85rem;margin-top:72px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.modal-box{width:min(960px,100%);background:var(--bg2);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.modal-box.vertical{width:min(380px,100%)}
+.modal .frame{aspect-ratio:16/9;background:#000}
+.modal-box.vertical .frame{aspect-ratio:9/16;max-height:80vh}
+.modal iframe{width:100%;height:100%;border:0;display:block}
+.modal .mbody{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+
+/* Post card + reader */
+.thumb .post-ph{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:radial-gradient(circle at 85% 15%,rgba(255,122,26,.35),transparent 55%),linear-gradient(135deg,#2a1203,#121214)}
+.thumb .post-ph span{font-size:1.6rem}
+.thumb .post-ph b{font-size:1.1rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.modal-box.post{width:min(680px,100%)}
+.modal-box.post .frame{aspect-ratio:auto;background:var(--bg2);max-height:75vh;overflow-y:auto}
+.post-view img{width:100%;display:block;max-height:360px;object-fit:cover}
+.post-cover{height:140px;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 80% 20%,rgba(255,122,26,.35),transparent 60%),linear-gradient(135deg,#2a1203,#121214)}
+.post-view .pv{padding:24px}
+.pv-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:.85rem}
+.post-view h3{font-size:1.4rem;line-height:1.35;margin:12px 0}
+.post-view .txt{white-space:pre-line;color:var(--muted);line-height:1.8}
+
+/* ---------- Admin drawer ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:90;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-tabs{display:flex;gap:6px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.drawer-body{padding:20px;overflow-y:auto;flex:1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.form .full{grid-column:1/-1}
+.form label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:4px}
+.form input,.form select,.form textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--orange)}
+.alist{display:flex;flex-direction:column;gap:8px}
+.aitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:.88rem}
+.aitem small{color:var(--dim);display:block}
+.aitem .act{display:flex;gap:6px;flex:none}
+.note{font-size:.8rem;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--orange);color:#000;padding:10px 20px;border-radius:999px;font-weight:600;z-index:200;transition:.3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- Effect toggle ---------- */
+.fx-toggle .fx-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:.2s}
+.fx-toggle.on{border-color:var(--orange);color:var(--orange);background:var(--orange-soft)}
+.fx-toggle.on .fx-dot{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.fx-toggle.loading{opacity:.6;pointer-events:none}
+
+/* ---------- Views (single-file pages) ---------- */
+.view{display:none}
+.view.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.menu a.on{color:var(--orange);background:var(--orange-soft)}
+
+/* ---------- About teaser (home) ---------- */
+.teaser{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px;position:relative;overflow:hidden}
+.teaser::after{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;background:radial-gradient(circle,rgba(255,122,26,.25),transparent 65%)}
+.teaser-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.teaser-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.teaser-stats b{display:block;font-size:1.5rem;color:var(--orange)}
+.teaser-stats span{font-size:.8rem;color:var(--dim)}
+@media (max-width:860px){.teaser{grid-template-columns:1fr;padding:28px}}
+
+/* ---------- About page (pitch) ---------- */
+.ab-hero{padding:96px 0 72px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.ab-hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 50% at 80% 20%,rgba(255,122,26,.22),transparent 70%),
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px;pointer-events:none}
+.ab-hero .wrap{position:relative}
+.ab-hero h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;max-width:900px;margin:16px 0 20px}
+.ab-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-hero p.lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid #3a1d08;background:rgba(255,122,26,.08);color:var(--orange2);font-size:.85rem;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+.kpi{background:var(--bg);padding:28px 24px}
+.kpi b{display:block;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;line-height:1.1}
+.kpi b small{font-size:.55em;color:var(--orange)}
+.kpi span{color:var(--dim);font-size:.85rem}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+.pillar .num{position:absolute;top:12px;right:18px;font-size:3.4rem;font-weight:700;color:rgba(255,122,26,.1);line-height:1}
+.pillar .ico{width:48px;height:48px;border-radius:12px;background:var(--orange-soft);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.pillar h3{font-size:1.15rem;margin-bottom:8px}
+.pillar p{color:var(--muted);font-size:.92rem}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.aud-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.aud-card h4{font-size:.85rem;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.bar{margin-bottom:12px}
+.bar-top{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:5px}
+.bar-top b{color:var(--orange2)}
+.bar-track{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c2410c,var(--orange));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.donut{width:140px;height:140px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center}
+.donut div{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.2}
+.legend{display:flex;justify-content:center;gap:16px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media (max-width:860px){.aud{grid-template-columns:1fr}}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+.svc:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:0 20px 50px -25px rgba(255,122,26,.5)}
+.svc .ico{font-size:1.6rem}
+.svc h3{font-size:1.1rem}
+.svc p{color:var(--muted);font-size:.9rem}
+.svc ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.88rem;margin-top:4px}
+.svc li::before{content:"✓";color:var(--orange);font-weight:700;margin-right:8px}
+.svc .price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.svc .price b{font-size:1.2rem;color:var(--orange)}
+.svc .price span{font-size:.8rem;color:var(--dim)}
+@media (max-width:960px){.services{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.services{grid-template-columns:1fr}}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
+.tier.hot{border-color:var(--orange);background:linear-gradient(180deg,rgba(255,122,26,.1),var(--card) 40%)}
+.tier.hot::before{content:"แนะนำ";position:absolute;top:-12px;left:30px;background:var(--orange);color:#000;font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px}
+.tier h3{font-size:1.2rem}
+.tier .amt{font-size:2rem;font-weight:700}
+.tier .amt small{font-size:.9rem;color:var(--dim);font-weight:400}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--muted);flex:1}
+.tier li::before{content:"→";color:var(--orange);margin-right:8px}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:0 14px;text-align:center;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);font-weight:700;background:var(--bg);position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 28px);right:calc(-50% + 28px);height:2px;background:linear-gradient(90deg,var(--orange),#3a1d08)}
+.step b{display:block;margin-bottom:4px}
+.step span{font-size:.85rem;color:var(--muted)}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:20px}.step{text-align:left;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:0}.step::before{margin:0;grid-row:span 2}.step::after{display:none}}
+
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.logos div{background:var(--bg);height:90px;display:grid;place-items:center;color:#52525b;font-weight:700;letter-spacing:.15em;font-size:.9rem;transition:.2s}
+.logos div:hover{color:var(--orange);background:var(--bg2)}
+@media (max-width:860px){.logos{grid-template-columns:repeat(3,1fr)}}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.case .cv{aspect-ratio:16/9;background:linear-gradient(135deg,#3a1d08,#121214);display:grid;place-items:center;font-size:2.4rem;position:relative}
+.case .cv .tag{position:absolute;top:12px;left:12px}
+.case .cb{padding:20px}
+.case h3{font-size:1.05rem;margin-bottom:6px}
+.case p{font-size:.88rem;color:var(--muted)}
+.case .res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.case .res b{display:block;color:var(--orange);font-size:1.15rem}
+.case .res span{font-size:.72rem;color:var(--dim)}
+@media (max-width:860px){.cases{grid-template-columns:1fr}}
+
+
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;background:linear-gradient(135deg,#1a0d05,var(--card));border:1px solid #3a1d08;border-radius:24px;padding:48px}
+.contact h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.contact .info{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.contact .info div{display:flex;gap:12px;align-items:center;color:var(--muted)}
+.contact .info i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--orange-soft);display:grid;place-items:center}
+@media (max-width:860px){.contact{grid-template-columns:1fr;padding:28px}}
+
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.game{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:4px;transition:.25s}
+.game::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--g);opacity:.18;filter:blur(10px);transition:.3s}
+.game:hover{border-color:var(--g);transform:translateY(-3px)}
+.game:hover::before{opacity:.35}
+.game .gt{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.game b{font-size:1.15rem;position:relative}
+.game small{color:var(--muted)}
+@media (max-width:860px){.games{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.games{grid-template-columns:1fr}}
+
+.award{display:grid;grid-template-columns:1.4fr 1fr;gap:0;border:1px solid #3a1d08;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 0% 0%,rgba(255,122,26,.18),transparent 60%),var(--card)}
+.award-txt{padding:36px}
+.award-txt h3{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.3;margin:14px 0 10px}
+.award-txt p{color:var(--muted)}
+.award-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.award-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.award-stats b{display:block;font-size:1.4rem;color:var(--orange)}
+.award-stats span{font-size:.78rem;color:var(--dim)}
+.award-side{padding:36px;background:rgba(255,122,26,.06);border-left:1px solid #3a1d08}
+.award-side ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.92rem;color:var(--muted)}
+.award-side li::before{content:"★";color:var(--orange);margin-right:10px}
+@media (max-width:860px){.award{grid-template-columns:1fr}.award-side{border-left:0;border-top:1px solid #3a1d08}.award-txt,.award-side{padding:26px}}
+
+.vote{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.vote h3{font-size:1.4rem;margin:12px 0 8px}
+.vote-thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer}
+.vote-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vote-thumb .tag{position:absolute;top:10px;left:10px}
+.vote-thumb .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25)}
+.vote-flow{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.vote-flow div{display:flex;align-items:center;gap:12px;font-size:.92rem}
+.vote-flow b{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;font-size:.85rem;flex:none}
+@media (max-width:860px){.vote{grid-template-columns:1fr;padding:20px}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.mock-note{font-size:.75rem;color:var(--dim);text-align:center;margin-top:14px}
+
+@media print{
+  header,.live-bar,footer,.no-print,#view-home{display:none!important}
+  #view-about{display:block!important}
+  body{background:#0b0b0c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .reveal{opacity:1;transform:none}
+  section{padding:32px 0;break-inside:avoid}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= EFFECT MODE — โหลดเมื่อเปิดปุ่ม ✦ Effect ================= */
+.fx{--kanji:'Shippori Mincho',serif}
+
+/* ---- Intro seal ---- */
+#seal{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 50%,#1a0a02 0%,#050505 70%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease, transform .8s ease}
+#seal.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#seal.flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,var(--orange) 30%,transparent 70%);animation:flash .7s ease-out forwards}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(2.5)}}
+.seal-circle{position:absolute;width:min(90vmin,760px);aspect-ratio:1;opacity:.9;filter:drop-shadow(0 0 18px rgba(255,122,26,.6))}
+.seal-circle svg{width:100%;height:100%}
+.mc-spin{transform-origin:50% 50%;animation:spin 40s linear infinite}
+.mc-spin-r{transform-origin:50% 50%;animation:spin 26s linear infinite reverse}
+.mc-pulse{transform-origin:50% 50%;animation:mcpulse 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mcpulse{50%{opacity:.35}}
+#seal.flash .seal-circle{animation:charge .7s ease-in forwards}
+@keyframes charge{to{transform:scale(1.6) rotate(90deg);opacity:0}}
+.seal-core{position:relative;text-align:center;padding:0 16px}
+.seal-kanji{font-family:var(--kanji);font-size:clamp(3rem,12vw,7rem);font-weight:800;letter-spacing:.15em;color:transparent;-webkit-text-stroke:1.5px var(--orange);text-shadow:0 0 30px rgba(255,122,26,.5);animation:kanjiIn 1.4s ease forwards}
+@keyframes kanjiIn{from{opacity:0;letter-spacing:.6em;filter:blur(8px)}to{opacity:1;letter-spacing:.15em;filter:none}}
+.seal-lines{min-height:4.5em;margin:18px 0 22px;color:#fdba74;font-size:clamp(.95rem,2.4vw,1.1rem);line-height:1.8}
+.seal-lines .caret{display:inline-block;width:.55em;height:1.1em;background:var(--orange);vertical-align:-.15em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.seal-btn{opacity:0;pointer-events:none;font-size:1.1rem;font-weight:700;padding:14px 36px;border:1px solid var(--orange);background:rgba(255,122,26,.1);color:var(--orange);cursor:pointer;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:.3s;letter-spacing:.08em}
+.seal-btn.show{opacity:1;pointer-events:auto;animation:btnGlow 1.6s ease-in-out infinite}
+.seal-btn:hover{background:var(--orange);color:#000}
+@keyframes btnGlow{50%{box-shadow:0 0 30px rgba(255,122,26,.6)}}
+.seal-skip{position:absolute;bottom:24px;right:24px;background:none;border:0;color:var(--dim);cursor:pointer;font-size:.9rem}
+.seal-skip:hover{color:var(--orange)}
+
+/* ---- Global atmosphere ---- */
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;mix-blend-mode:screen}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:61;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.cursor-glow{position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,122,26,.13),transparent 65%);transform:translate(-50%,-50%);left:-300px;top:-300px;transition:opacity .3s}
+@media (pointer:coarse){.cursor-glow{display:none}}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--orange2);pointer-events:none;z-index:70;box-shadow:0 0 8px var(--orange)}
+
+/* ---- Hero ---- */
+.fx .hero{min-height:calc(100vh - 64px);display:flex;align-items:center}
+.fx .hero::after{content:"覚醒";position:absolute;right:2%;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--kanji);font-weight:800;font-size:clamp(8rem,22vw,18rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,122,26,.16);pointer-events:none;z-index:0}
+.hero-circle{position:absolute;right:-12%;top:50%;width:min(80vw,820px);aspect-ratio:1;transform:translateY(-50%);opacity:.35;pointer-events:none;z-index:0}
+.hero-circle svg{width:100%;height:100%}
+.fx .hero-grid{z-index:1}
+.fx .hero .eyebrow{font-family:var(--kanji);letter-spacing:.2em}
+.fx .hero h1{font-size:clamp(2.2rem,5.6vw,4rem)}
+.fx .hero h1 em{text-shadow:0 0 24px rgba(255,122,26,.55)}
+.glitch{position:relative;animation:glitch 6s infinite}
+@keyframes glitch{
+  0%,92%,100%{text-shadow:none;transform:none;clip-path:none}
+  93%{text-shadow:-3px 0 #ff2d00,3px 0 #ffb36b;transform:translate(2px,-1px)}
+  94%{clip-path:inset(20% 0 55% 0);transform:translate(-6px,0)}
+  95%{clip-path:inset(60% 0 10% 0);transform:translate(6px,0);text-shadow:3px 0 #ff2d00}
+  96%{clip-path:none;transform:translate(-1px,1px);text-shadow:-2px 0 #ffb36b}
+}
+.fx .featured{position:relative;box-shadow:0 0 0 1px rgba(255,122,26,.35),0 30px 90px -20px rgba(255,122,26,.55)}
+.fx .featured::before{content:"最新記録";position:absolute;top:-1px;right:16px;z-index:3;font-family:var(--kanji);font-size:.8rem;background:var(--orange);color:#000;padding:3px 10px;letter-spacing:.15em}
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,1px)}30%,50%,70%{transform:translate(-5px,-1px)}40%,60%{transform:translate(5px,1px)}}
+
+/* ---- Headings / chapters ---- */
+.fx .eyebrow .chap{font-family:var(--kanji);color:var(--orange2);margin-right:10px;letter-spacing:.1em}
+.fx h2{position:relative;display:inline-block}
+.fx .sec-head h2::after{content:"";position:absolute;left:0;bottom:-8px;height:3px;width:56px;background:linear-gradient(90deg,var(--orange),transparent);transform:skewX(-30deg)}
+
+/* ---- Buttons ---- */
+.fx .btn-primary{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);position:relative;overflow:hidden;padding-left:24px;padding-right:24px}
+.fx .btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+
+/* ---- Cards: corner brackets ---- */
+.fx .card,.fx .svc,.fx .pillar,.fx .game,.fx .case{position:relative}
+.fx .card::after,.fx .svc::after,.fx .pillar::after,.fx .case::after{content:"";position:absolute;inset:6px;pointer-events:none;opacity:0;transition:.25s;
+  background:
+    linear-gradient(var(--orange),var(--orange)) top left/14px 2px,
+    linear-gradient(var(--orange),var(--orange)) top left/2px 14px,
+    linear-gradient(var(--orange),var(--orange)) bottom right/14px 2px,
+    linear-gradient(var(--orange),var(--orange)) bottom right/2px 14px;background-repeat:no-repeat}
+.fx .card:hover::after,.fx .svc:hover::after,.fx .pillar:hover::after,.fx .case:hover::after{opacity:1;inset:8px}
+.fx .card:hover{box-shadow:0 0 0 1px rgba(255,122,26,.5),0 18px 50px -20px rgba(255,122,26,.6)}
+
+/* ---- Live row = 発動中 ---- */
+.fx tr.is-live td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+
+/* ---- Limit break (Konami) ---- */
+.limit-break{animation:limit 1.2s ease}
+@keyframes limit{0%{filter:none}20%{filter:saturate(2) brightness(1.4) hue-rotate(-15deg)}100%{filter:none}}
+.lb-text{position:fixed;inset:0;display:grid;place-items:center;z-index:1001;pointer-events:none;font-family:var(--kanji);font-weight:800;font-size:clamp(3rem,14vw,9rem);color:var(--orange);text-shadow:0 0 40px rgba(255,122,26,.8);animation:lb 1.6s ease forwards}
+@keyframes lb{0%{opacity:0;transform:scale(2.4)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+
+@media (prefers-reduced-motion:reduce){
+  .fx *,.fx *::before,.fx *::after{animation:none!important;transition:none!important}
+  #embers{display:none}
+}
+@media print{#seal,#embers,.scanlines,.cursor-glow,.hero-circle{display:none!important}}
+
+</style>
+</head>
+<body>
+
+<!-- Live ticker -->
+<div class="live-bar" id="liveBar" hidden>
+  <div class="wrap"><span class="dot"></span><b>LIVE NOW</b><span id="liveBarText" class="muted"></span><a href="#live" class="btn btn-sm" style="margin-left:auto">ดูตาราง</a></div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#/" class="logo"><div class="logo-mark">ห</div><span>หลังเขา<b>bois</b></span></a>
+    <nav class="menu" id="menu">
+      <a href="#live">ตารางไลฟ์</a>
+      <a href="#content">คอนเทนต์</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#/about" data-route="about">เกี่ยวกับเรา / ร่วมงาน</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-sm fx-toggle" id="fxToggle" title="สลับโหมด Normal / Effect"><span class="fx-dot"></span>✦ Effect</button>
+      <a class="btn btn-primary btn-sm hide-m" href="https://www.youtube.com/@langkhaobois?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>
+      <button class="btn btn-sm burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="view-home" class="view">
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Anime · Game · Community</div>
+      <h1>รวมทุกคอนเทนต์<br><em>อนิเมะ & เกม</em> ไว้ที่เดียว</h1>
+      <p>คลิป ไลฟ์ Shorts และโพสต์จากช่อง YouTube ของเรา จัดหมวดหมู่ให้หาง่าย พร้อมตารางไลฟ์อัปเดตทุกสัปดาห์</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#content">ดูคอนเทนต์ล่าสุด</a>
+        <a class="btn" href="#live">📅 ตารางไลฟ์สัปดาห์นี้</a>
+      </div>
+      <div class="stats">
+        <div><b>17K</b><span>Subscribers</span></div>
+        <div><b id="statContent">0</b><span>คอนเทนต์</span></div>
+        <div><b id="statLive">0</b><span>ไลฟ์สัปดาห์นี้</span></div>
+      </div>
+    </div>
+    <div class="featured" id="featured"></div>
+  </div>
+</section>
+
+<!-- Latest videos -->
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Latest Videos</div><h2>คลิปล่าสุดจากช่อง</h2></div>
+      <a class="btn" href="https://www.youtube.com/@langkhaobois/videos" target="_blank" rel="noopener">ดูทั้งหมดบน YouTube ↗</a>
+    </div>
+    <div class="grid" id="homeLatest"></div>
+  </div>
+</section>
+
+<!-- Live schedule -->
+<section id="live" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Live Schedule</div><h2>ตารางไลฟ์ — ใครไลฟ์อะไรบ้าง</h2></div>
+      <span class="muted" style="font-size:.85rem">เวลาประเทศไทย (GMT+7)</span>
+    </div>
+    <div class="week" id="week"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>เวลา</th><th>สตรีมเมอร์</th><th>หัวข้อ</th><th>หมวด</th><th>สถานะ</th><th></th></tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Content -->
+<section id="content">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Content</div><h2>คอนเทนต์ทั้งหมด</h2></div>
+      <input class="search" id="search" placeholder="🔍 ค้นหาคอนเทนต์...">
+    </div>
+    <div class="filters">
+      <div class="chips" id="catChips"></div>
+      <div class="chips" id="typeChips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- Shorts -->
+<section id="shorts" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Shorts</div><h2>คลิปสั้นมาแรง</h2></div></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<div class="wrap" style="margin-top:72px">
+  <div class="cta">
+    <div><h2>อย่าพลาดไลฟ์ครั้งต่อไป</h2><p>กด Subscribe และเปิดกระดิ่งแจ้งเตือนบน YouTube</p></div>
+    <a class="btn" href="https://www.youtube.com/@langkhaobois?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe บน YouTube</a>
+  </div>
+</div>
+</main>
+
+<!-- ===================== ABOUT / MEDIA KIT PAGE ===================== -->
+<main id="view-about" class="view">
+
+<section class="ab-hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot" style="background:var(--orange)"></span> เปิดรับงานสปอนเซอร์ Q1 2027</span>
+    <h1>เราทำให้แฟน <em>อนิเมะ & เกม</em><br>หยุดดู และจดจำแบรนด์คุณ</h1>
+    <p class="lead">หลังเขาbois คือทีมครีเอเตอร์สายอนิเมะและเกมที่ผลิตวิดีโอ ไลฟ์ และ Shorts ให้ผู้ชมกลุ่ม Gen Z ในไทย เรารู้ว่าคนกลุ่มนี้ชอบอะไร พูดภาษาเดียวกับเขา และเปลี่ยนการดูเป็นการซื้อได้จริง</p>
+    <div class="hero-cta no-print">
+      <a class="btn btn-primary" href="#ab-contact">💼 ติดต่อร่วมงาน</a>
+      <button class="btn" onclick="window.print()">⬇ ดาวน์โหลด Media Kit (PDF)</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b><span data-count="17">0</span><small>K+</small></b><span>Subscribers บน YouTube</span></div>
+      <div class="kpi"><b><span data-count="2.4" data-dec="1">0</span><small>M</small></b><span>Views ต่อเดือน</span></div>
+      <div class="kpi"><b><span data-count="8.7" data-dec="1">0</span><small>%</small></b><span>Engagement rate (เฉลี่ยวงการ ~3%)</span></div>
+      <div class="kpi"><b><span data-count="1500">0</span><small>+</small></b><span>คนดูพร้อมกันตอนไลฟ์ (peak)</span></div>
+    </div>
+    <p class="mock-note" style="text-align:left">* ตัวเลขทั้งหมดเป็น mockup สำหรับ pitch แทนด้วยข้อมูลจริงจาก YouTube Studio</p>
+  </div>
+</section>
+
+<!-- Who we are -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Who We Are</div><h2>ไม่ใช่แค่ช่อง YouTube แต่เป็นคอมมูนิตี้</h2></div></div>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="num">01</span><div class="ico">🎯</div><h3>รู้ใจคนดูจริง</h3><p>เราเป็นแฟนอนิเมะและเกมเอง ทำคอนเทนต์ที่คนดูอยากดู ไม่ใช่โฆษณาที่คนกด Skip</p></div>
+      <div class="pillar reveal"><span class="num">02</span><div class="ico">🎬</div><h3>โปรดักชันระดับมืออาชีพ</h3><p>ถ่าย ตัดต่อ กราฟิก และ Motion ทำเองทั้งหมดในทีม ส่งงานไว ควบคุมคุณภาพได้</p></div>
+      <div class="pillar reveal"><span class="num">03</span><div class="ico">📊</div><h3>วัดผลได้ทุกแคมเปญ</h3><p>มีรายงานหลังจบแคมเปญ: Views, Watch time, CTR, Engagement และยอดใช้โค้ดส่วนลด</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Games we play -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Games & Anime We Cover</div><h2>เกมและอนิเมะที่เราเล่น/พูดถึงประจำ</h2></div><span class="muted">กดเพื่อดูคลิปตัวอย่าง</span></div>
+    <div class="games">
+      <a class="game reveal" href="https://youtu.be/iyEuGRH7LV8" target="_blank" rel="noopener" style="--g:#7c5cff"><span class="gt">Gacha · RPG</span><b>Honkai: Star Rail</b><small>ไลฟ์เนื้อเรื่องทุกแพตช์</small></a>
+      <a class="game reveal" href="https://youtu.be/fGWiZz7Wz6Q" target="_blank" rel="noopener" style="--g:#d4ff3a"><span class="gt">Gacha · Action</span><b>Zenless Zone Zero</b><small>เนื้อเรื่อง + Shorts</small></a>
+      <a class="game reveal" href="https://youtu.be/MLsxYRuIkpc" target="_blank" rel="noopener" style="--g:#ff4d6d"><span class="gt">Gacha · Shooter</span><b>Goddess of Victory: Nikke</b><small>คนดูโหวตให้เล่น</small></a>
+      <a class="game reveal" href="https://youtu.be/wjD0Hh15W9A" target="_blank" rel="noopener" style="--g:#4ade80"><span class="gt">Gacha · Sim</span><b>Umamusume</b><small>Shorts ยอดนิยม</small></a>
+      <a class="game reveal" href="https://youtu.be/WnrtCscAhgw" target="_blank" rel="noopener" style="--g:#facc15"><span class="gt">Franchise</span><b>Pokémon</b><small>รู้จักใน 1 นาที</small></a>
+      <a class="game reveal" href="https://youtu.be/sYAdfEpNbIU" target="_blank" rel="noopener" style="--g:var(--orange)"><span class="gt">Anime</span><b>อนิเมะซีซันใหม่</b><small>Tier list ประจำปี, Bleach ฯลฯ</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- Audience -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Audience</div><h2>ใครคือผู้ชมของเรา</h2></div><span class="muted" style="font-size:.85rem">ข้อมูล 90 วันล่าสุด (mockup)</span></div>
+    <div class="aud">
+      <div class="aud-card reveal"><h4>อายุ</h4>
+        <div class="bar"><div class="bar-top"><span>13–17</span><b>18%</b></div><div class="bar-track"><div class="bar-fill" data-w="18"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>18–24</span><b>46%</b></div><div class="bar-track"><div class="bar-fill" data-w="46"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>25–34</span><b>28%</b></div><div class="bar-track"><div class="bar-fill" data-w="28"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>35+</span><b>8%</b></div><div class="bar-track"><div class="bar-fill" data-w="8"></div></div></div>
+      </div>
+      <div class="aud-card reveal"><h4>เพศ</h4>
+        <div class="donut" style="background:conic-gradient(var(--orange) 0 64%,#7c2d12 64% 100%)"><div><b style="font-size:1.4rem">64%</b><br><small class="muted">ชาย</small></div></div>
+        <div class="legend"><span><i style="background:var(--orange)"></i>ชาย 64%</span><span><i style="background:#7c2d12"></i>หญิง 36%</span></div>
+      </div>
+      <div class="aud-card reveal"><h4>ดูจากที่ไหน</h4>
+        <div class="bar"><div class="bar-top"><span>🇹🇭 ประเทศไทย</span><b>89%</b></div><div class="bar-track"><div class="bar-fill" data-w="89"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>📱 มือถือ</span><b>72%</b></div><div class="bar-track"><div class="bar-fill" data-w="72"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>🖥 PC / ทีวี</span><b>28%</b></div><div class="bar-track"><div class="bar-fill" data-w="28"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>⏱ ดูเฉลี่ยต่อคลิป</span><b>6:40 นาที</b></div><div class="bar-track"><div class="bar-fill" data-w="60"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community: Award + Viewer vote -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Community Power</div><h2>คนดูของเราไม่ได้แค่ดู แต่ร่วมเลือกด้วย</h2></div></div>
+
+    <div class="award reveal">
+      <div class="award-txt">
+        <span class="pill">🏆 กิจกรรมประจำปี</span>
+        <h3>หลังเขา Anime Award — โหวตอนิเมะท้ายปี</h3>
+        <p>ทุกสิ้นปี คอมมูนิตี้หลังเขาboisร่วมโหวตอนิเมะและเกมที่ดีที่สุดผ่านเว็บไซต์ของช่องเอง แบ่งเป็นหลายสาขา แล้วเฉลยผลในไลฟ์/คลิปสรุป</p>
+        <div class="award-stats">
+          <div><b>—</b><span>ผู้ร่วมโหวต</span></div>
+          <div><b>—</b><span>สาขารางวัล</span></div>
+          <div><b>—</b><span>วิวคลิปประกาศผล</span></div>
+        </div>
+        <div class="hero-cta no-print" style="margin-top:20px">
+          <a class="btn btn-primary" href="https://langkhaobois.github.io/langkhaobois_anime_award/" target="_blank" rel="noopener">เปิดเว็บโหวต ↗</a>
+          <a class="btn" href="https://youtu.be/HDPSy8MW5HY" target="_blank" rel="noopener">▶ ดูคลิปประกาศผล</a>
+        </div>
+      </div>
+      <div class="award-side">
+        <div class="eyebrow" style="font-size:.75rem">โอกาสสำหรับแบรนด์</div>
+        <b style="font-size:1.25rem;display:block;margin:6px 0 12px">Title Sponsor ประจำงาน Award</b>
+        <ul>
+          <li>โลโก้บนเว็บโหวตและคลิปประกาศผล</li>
+          <li>ตั้งชื่อสาขารางวัลตามแบรนด์ ("…presented by")</li>
+          <li>ของรางวัลแจกผู้ร่วมโหวต</li>
+          <li>ไลฟ์เฉลยผลพร้อมพูดถึงแบรนด์</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vote reveal">
+      <div class="vote-thumb" onclick="window.open('https://youtu.be/MLsxYRuIkpc','_blank','noopener')">
+        <img src="https://i.ytimg.com/vi/MLsxYRuIkpc/hqdefault.jpg" alt="มือใหม่ Nikke ครั้งแรก" loading="lazy">
+        <span class="tag o">คนดูเลือก</span><div class="play"><i>▶</i></div>
+      </div>
+      <div>
+        <span class="pill">🗳 Viewer's Choice</span>
+        <h3>"คนดูโหวตอยากให้ผมมาลอง"</h3>
+        <p class="muted">ตัวอย่าง: <b style="color:var(--text)">มือใหม่ Nikke ครั้งแรก</b> คนดูโหวตเลือกเกมให้เล่น คนดูจึงตั้งใจดูตั้งแต่ก่อนคลิปจะลง</p>
+        <div class="vote-flow">
+          <div><b>1</b>เปิดโพลใน Community / Discord</div>
+          <div><b>2</b>ใส่เกมหรือสินค้าของแบรนด์เป็นตัวเลือก</div>
+          <div><b>3</b>ทำคลิปหรือไลฟ์ตามผลโหวต</div>
+        </div>
+        <p class="muted" style="font-size:.88rem;margin-top:14px">เหมาะกับเกมเปิดตัวใหม่, เกมที่อัปเดตใหญ่ หรือสินค้าที่อยากให้คนดูอยากรู้ก่อนเห็นของจริง</p>
+      </div>
+    </div>
+    <p class="mock-note">ใส่ตัวเลขจริง (ผู้ร่วมโหวต / จำนวนสาขา / วิว) แทนช่อง —</p>
+  </div>
+</section>
+
+<!-- Services -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Services</div><h2>จ้างเราทำอะไรได้บ้าง</h2></div><span class="muted">ราคาเริ่มต้น ปรับตาม brief</span></div>
+    <div class="services">
+      <div class="svc reveal"><div class="ico">🎬</div><h3>Dedicated Video</h3><p>วิดีโอรีวิว/แนะนำสินค้าเต็มคลิป เล่าในสไตล์ช่อง</p>
+        <ul><li>ความยาว 8–15 นาที</li><li>ส่ง Script ให้อนุมัติก่อนถ่าย</li><li>ปักหมุดคอมเมนต์ + ลิงก์ใน Description</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿45,000</b></div></div>
+      <div class="svc reveal"><div class="ico">🧩</div><h3>Integrated Sponsor</h3><p>แทรกแบรนด์ในคลิปปกติ ช่วง 60–90 วินาที ดูเป็นธรรมชาติ</p>
+        <ul><li>ช่วงต้นคลิป (ก่อนคนออก)</li><li>โค้ดส่วนลดเฉพาะช่อง</li><li>ติดตามยอดใช้โค้ดได้</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿18,000</b></div></div>
+      <div class="svc reveal"><div class="ico">🔴</div><h3>Live Stream Sponsor</h3><p>สปอนเซอร์ไลฟ์ 2–3 ชม. พร้อมเล่นเกม/รีวิวสด</p>
+        <ul><li>Overlay โลโก้ตลอดไลฟ์</li><li>พูดถึงแบรนด์ 3 ครั้ง</li><li>กิจกรรมแจกของกับคนดู</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿25,000</b></div></div>
+      <div class="svc reveal"><div class="ico">⚡</div><h3>Shorts / TikTok Pack</h3><p>คลิปสั้นแนวตั้ง โพสต์พร้อมกันหลายแพลตฟอร์ม</p>
+        <ul><li>3 คลิป × 30–60 วินาที</li><li>YouTube Shorts + TikTok + Reels</li><li>ใช้เทรนด์/มีมที่กำลังฮิต</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿15,000</b></div></div>
+      <div class="svc reveal"><div class="ico">🎤</div><h3>Event & Booth</h3><p>MC, ทำคอนเทนต์ หรือร่วมบูธในงานเกม/อนิเมะ</p>
+        <ul><li>Thailand Game Show, Comic Con ฯลฯ</li><li>Vlog และไฮไลต์หลังงาน</li><li>ไลฟ์จากหน้างาน</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿30,000</b></div></div>
+      <div class="svc reveal"><div class="ico">💬</div><h3>Community Campaign</h3><p>แคมเปญใน Discord และโซเชียลของช่อง</p>
+        <ul><li>Giveaway / ประกวด Fan art</li><li>โพสต์ Community + Discord ping</li><li>เก็บ Lead และ Feedback ให้แบรนด์</li></ul>
+        <div class="price"><span>เริ่มต้น</span><b>฿8,000</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Packages -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Packages</div><h2>แพ็กเกจแนะนำ</h2></div></div>
+    <div class="tiers">
+      <div class="tier reveal"><h3>Starter</h3><div class="amt">฿25K <small>/ แคมเปญ</small></div>
+        <ul><li>Integrated Sponsor 1 คลิป</li><li>Shorts 1 คลิป</li><li>โพสต์ Community 1 ครั้ง</li><li>รายงานผลพื้นฐาน</li></ul>
+        <a class="btn" href="#ab-contact" onclick="pickBudget('25K')">เลือกแพ็กเกจนี้</a></div>
+      <div class="tier hot reveal"><h3>Growth</h3><div class="amt">฿65K <small>/ แคมเปญ</small></div>
+        <ul><li>Dedicated Video 1 คลิป</li><li>Shorts Pack 3 คลิป</li><li>Live mention 1 ไลฟ์</li><li>Discord campaign</li><li>รายงานผลละเอียด + โค้ดส่วนลด</li></ul>
+        <a class="btn btn-primary" href="#ab-contact" onclick="pickBudget('65K')">เลือกแพ็กเกจนี้</a></div>
+      <div class="tier reveal"><h3>Brand Partner</h3><div class="amt">Custom <small>/ 3–6 เดือน</small></div>
+        <ul><li>คอนเทนต์ต่อเนื่องรายเดือน</li><li>สปอนเซอร์ไลฟ์ประจำ</li><li>Event & Booth</li><li>Exclusive ในหมวดสินค้า</li><li>Account manager ดูแลเฉพาะ</li></ul>
+        <a class="btn" href="#ab-contact" onclick="pickBudget('custom')">คุยรายละเอียด</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">How We Work</div><h2>ขั้นตอนการทำงาน</h2></div><span class="muted">ใช้เวลาเฉลี่ย 2–3 สัปดาห์</span></div>
+    <div class="steps reveal">
+      <div class="step"><b>Brief</b><span>รับโจทย์ เป้าหมาย และ KPI</span></div>
+      <div class="step"><b>Concept</b><span>เสนอไอเดีย + Script ให้อนุมัติ</span></div>
+      <div class="step"><b>Production</b><span>ถ่าย ตัดต่อ ส่ง Draft แก้ได้ 2 รอบ</span></div>
+      <div class="step"><b>Publish</b><span>ลงคลิปตามวันเวลาที่ตกลง</span></div>
+      <div class="step"><b>Report</b><span>สรุปผลหลังลง 7 และ 30 วัน</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Trusted By</div><h2>แบรนด์ที่เคยร่วมงาน</h2></div></div>
+    <div class="logos reveal">
+      <div>BRAND A</div><div>BRAND B</div><div>BRAND C</div><div>BRAND D</div><div>BRAND E</div><div>BRAND F</div>
+    </div>
+    <p class="mock-note">ใส่โลโก้แบรนด์จริงที่ได้รับอนุญาตแล้ว</p>
+  </div>
+</section>
+
+<!-- Case studies -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Case Studies</div><h2>ผลงานที่ผ่านมา</h2></div></div>
+    <div class="cases">
+      <div class="case reveal"><div class="cv">🎮<span class="tag o">Game Launch</span></div><div class="cb">
+        <h3>เปิดตัวเกมมือถือใหม่</h3><p>Dedicated video + ไลฟ์เล่นวันแรก ให้คนดูโหลดเกมผ่านลิงก์ของช่อง</p>
+        <div class="res"><div><b>480K</b><span>Views</span></div><div><b>12K</b><span>ดาวน์โหลด</span></div><div><b>4.1%</b><span>CTR</span></div></div></div></div>
+      <div class="case reveal"><div class="cv">🎧<span class="tag o">Gaming Gear</span></div><div class="cb">
+        <h3>หูฟังเกมมิ่ง</h3><p>Integrated sponsor 3 คลิป + Shorts พร้อมโค้ดส่วนลดเฉพาะช่อง</p>
+        <div class="res"><div><b>650K</b><span>Views</span></div><div><b>1,900</b><span>ใช้โค้ด</span></div><div><b>5.2x</b><span>ROAS</span></div></div></div></div>
+      <div class="case reveal"><div class="cv">🎌<span class="tag o">Anime Streaming</span></div><div class="cb">
+        <h3>แพลตฟอร์มดูอนิเมะ</h3><p>Watch party ไลฟ์ + Discord campaign ช่วงเปิดซีซันใหม่</p>
+        <div class="res"><div><b>2,300</b><span>Peak live</span></div><div><b>8K</b><span>สมัครทดลอง</span></div><div><b>92%</b><span>Positive</span></div></div></div></div>
+    </div>
+    <p class="mock-note">ตัวอย่างผลงาน (mockup) แทนด้วยแคมเปญจริง</p>
+  </div>
+</section>
+
+
+<!-- Team -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">The Team</div><h2>ทีมงานเบื้องหลัง</h2></div></div>
+    <div class="team" id="team" style="margin-top:0"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="ab-contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <div class="eyebrow">Let's Work Together</div>
+        <h2>พร้อมให้แบรนด์คุณ<br><span style="color:var(--orange)">เป็นที่พูดถึง</span>แล้วหรือยัง?</h2>
+        <p class="muted" style="margin-top:12px">ส่ง brief มา ทีมตอบกลับภายใน 24 ชม. พร้อมไอเดียและใบเสนอราคา</p>
+        <div class="info">
+          <div><i>✉</i>business@yourchannel.com</div>
+          <div><i>💬</i>LINE OA: @yourchannel</div>
+          <div><i>📍</i>Bangkok, Thailand</div>
+        </div>
+      </div>
+      <form class="form no-print" onsubmit="sendBrief(event)" style="margin:0">
+        <div><label>ชื่อ</label><input name="name" required></div>
+        <div><label>บริษัท / แบรนด์</label><input name="company" required></div>
+        <div class="full"><label>อีเมล</label><input type="email" name="email" required></div>
+        <div><label>บริการที่สนใจ</label><select name="service"><option>Dedicated Video</option><option>Integrated Sponsor</option><option>Live Stream Sponsor</option><option>Shorts / TikTok Pack</option><option>Event & Booth</option><option>Community Campaign</option><option>ยังไม่แน่ใจ</option></select></div>
+        <div><label>งบประมาณ</label><select name="budget" id="budget"><option value="<25K">ต่ำกว่า ฿25K</option><option value="25K">฿25K (Starter)</option><option value="65K">฿65K (Growth)</option><option value="custom">Brand Partner / Custom</option></select></div>
+        <div class="full"><label>รายละเอียดแคมเปญ</label><textarea name="msg" rows="3" placeholder="สินค้า, ช่วงเวลา, เป้าหมาย..."></textarea></div>
+        <div class="full"><button class="btn btn-primary" style="width:100%;justify-content:center">ส่ง Brief →</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 หลังเขาbois — Anime & Game Content</span>
+    <span>YouTube · Facebook · TikTok · Discord · X</span>
+  </div>
+</footer>
+
+<!-- Video modal -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox">
+    <div class="frame" id="frame"></div>
+    <div class="mbody"><b id="mTitle"></b><button class="btn btn-sm" onclick="closeModal()">ปิด ✕</button></div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= EFFECT MODE =================
+   โหลดโดย index.html เมื่อเปิดโหมด Effect — ใช้ FX.on() / FX.off()
+*/
+window.FX = (function(){
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active = false, raf = 0, els = [], orig = null, boost = 0, P = [], cv, cx, W, H;
+
+const HERO_FX = {
+  eyebrow: '— 封印されし Anime · Game · Community —',
+  h1: 'จงตื่นขึ้น…<br>ผู้ถูกเลือกแห่ง<br><em>อนิเมะ & เกม</em>',
+  p: 'ณ ดินแดนหลังเขา ที่ซึ่งอนิเมะ เกม และคนดูหลอมรวมเป็นหนึ่ง — คลิป ไลฟ์ และ Shorts ถูกบันทึกไว้ในคัมภีร์เล่มนี้',
+  cta: '⚔ เปิดคัมภีร์คอนเทนต์'
+};
+const KN = ['壱','弐','参','肆','伍','陸','漆','捌','玖','拾','拾壱','拾弐','拾参','拾肆'];
+
+function addEl(html, parent = document.body, prepend = false){
+  const t = document.createElement('template'); t.innerHTML = html.trim();
+  const el = t.content.firstElementChild;
+  prepend ? parent.prepend(el) : parent.appendChild(el);
+  els.push(el); return el;
+}
+
+/* ---- Magic circle SVG ---- */
+function magicCircle(){
+  const runes = '後山 ✦ BOIS ✦ 覚醒 ✦ ANIME ✦ 封印 ✦ GAME ✦ 契約 ✦ 闇炎 ✦ ';
+  const tri = (r,rot) => { const p=[0,1,2].map(i=>{const a=(rot+i*120-90)*Math.PI/180;return `${200+r*Math.cos(a)},${200+r*Math.sin(a)}`}); return `<polygon points="${p.join(' ')}"/>` };
+  const ticks = Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%6?182:176;return `<line x1="${200+r1*Math.cos(a)}" y1="${200+r1*Math.sin(a)}" x2="${200+188*Math.cos(a)}" y2="${200+188*Math.sin(a)}"/>`}).join('');
+  const id = 'rp' + Math.random().toString(36).slice(2,7);
+  return `<svg viewBox="0 0 400 400" fill="none" stroke="#ff7a1a" stroke-width="1">
+    <defs><path id="${id}" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/></defs>
+    <g class="mc-spin"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="188" stroke-width=".5"/>${ticks}
+      <text fill="#ff9a3d" stroke="none" font-size="13" letter-spacing="3" font-family="Shippori Mincho,serif"><textPath href="#${id}">${runes.repeat(2)}</textPath></text>
+      <circle cx="200" cy="200" r="148"/></g>
+    <g class="mc-spin-r">${tri(140,0)}${tri(140,60)}<circle cx="200" cy="200" r="100" stroke-dasharray="4 6"/></g>
+    <g class="mc-pulse"><circle cx="200" cy="200" r="70"/>${tri(70,180)}<circle cx="200" cy="200" r="20" fill="rgba(255,122,26,.25)"/></g>
+  </svg>`;
+}
+
+/* ---- Hero copy ---- */
+function heroEls(){
+  return { eyebrow: document.querySelector('.hero .eyebrow'), h1: document.querySelector('.hero h1'),
+           p: document.querySelector('.hero-grid > div > p'), cta: document.querySelector('.hero-cta .btn-primary') };
+}
+function swapHero(){
+  const e = heroEls(); orig = {};
+  for(const k in e){ if(e[k]){ orig[k] = e[k].innerHTML; e[k].innerHTML = HERO_FX[k] } }
+  e.h1 && e.h1.classList.add('glitch');
+}
+function restoreHero(){
+  if(!orig) return;
+  const e = heroEls();
+  for(const k in orig){ if(e[k]) e[k].innerHTML = orig[k] }
+  e.h1 && e.h1.classList.remove('glitch');
+  orig = null;
+}
+
+/* ---- Embers ---- */
+const resize = () => { if(!cv) return; W = cv.width = innerWidth*devicePixelRatio; H = cv.height = innerHeight*devicePixelRatio };
+const spawn = () => ({x:Math.random()*W,y:H+10,r:(Math.random()*1.8+.6)*devicePixelRatio,vy:-(Math.random()*.6+.25)*devicePixelRatio,vx:(Math.random()-.5)*.3,life:0,max:400+Math.random()*400,ph:Math.random()*6.28});
+const COUNT = innerWidth < 700 ? 35 : 70;
+function startEmbers(){
+  cv = addEl('<canvas id="embers"></canvas>'); cx = cv.getContext('2d'); resize();
+  P = []; for(let i=0;i<COUNT;i++){ const p=spawn(); p.y=Math.random()*H; P.push(p) }
+  const frame = () => {
+    cx.clearRect(0,0,W,H);
+    const n = COUNT + boost;
+    while(P.length < n) P.push(spawn());
+    for(let i=P.length-1;i>=0;i--){
+      const p=P[i]; p.life++; p.ph+=.03;
+      p.x += p.vx + Math.sin(p.ph)*.4; p.y += p.vy*(1+boost/60);
+      const a = Math.min(1,p.life/60)*Math.max(0,1-p.life/p.max);
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283);
+      cx.fillStyle=`rgba(255,${120+Math.random()*60|0},40,${a*.85})`; cx.shadowBlur=10*devicePixelRatio; cx.shadowColor='#ff7a1a'; cx.fill();
+      if(p.y<-10||p.life>p.max){ if(P.length>n) P.splice(i,1); else P[i]=spawn() }
+    }
+    if(boost>0) boost-=.5;
+    raf = requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+/* ---- Sparks ---- */
+function burst(x,y,n=12){
+  if(reduce || !active) return;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('div'); s.className='spark'; s.style.left=x+'px'; s.style.top=y+'px';
+    document.body.appendChild(s);
+    const a=Math.random()*6.283, d=30+Math.random()*(n>20?160:60);
+    s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(0)`,opacity:0}],{duration:500+Math.random()*400,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove();
+  }
+}
+function shake(ms=500){ document.body.classList.add('shake'); setTimeout(()=>document.body.classList.remove('shake'), ms) }
+
+/* ---- Intro: ปลดผนึก ---- */
+function showIntro(){
+  let seen=false; try{ seen = sessionStorage.getItem('seal_open')==='1' }catch(e){}
+  if(seen || reduce) return false;
+  const seal = addEl(`<div id="seal"><div class="seal-circle">${magicCircle()}</div>
+    <div class="seal-core"><div class="seal-kanji">封印解除</div><div class="seal-lines"></div><button class="seal-btn">⚔ ปลดผนึก</button></div>
+    <button class="seal-skip">ข้าม ›</button></div>`);
+  const lines = seal.querySelector('.seal-lines'), btn = seal.querySelector('.seal-btn');
+  document.documentElement.style.overflow = 'hidden';
+  const MSG = ['> ตรวจพบพลังเวทระดับ S…', '> กำลังปลดผนึกดินแดน 「หลังเขาbois」', '> ผู้ถูกเลือก… เจ้าพร้อมหรือยัง?'];
+  let li=0, ci=0, out='';
+  const type = () => {
+    if(!seal.isConnected) return;
+    if(li>=MSG.length){ lines.innerHTML=out; btn.classList.add('show'); return }
+    if(ci<=MSG[li].length){ lines.innerHTML = out + MSG[li].slice(0,ci) + '<span class="caret"></span>'; ci++; setTimeout(type,38) }
+    else { out += MSG[li]+'<br>'; li++; ci=0; setTimeout(type,380) }
+  };
+  setTimeout(type, 900);
+  const onKey = e => { if(e.key==='Enter' && btn.classList.contains('show')) done(true) };
+  const done = fx => {
+    removeEventListener('keydown', onKey);
+    try{ sessionStorage.setItem('seal_open','1') }catch(e){}
+    document.documentElement.style.overflow = '';
+    if(fx){
+      seal.classList.add('flash');
+      setTimeout(()=>{ seal.classList.add('gone'); shake(); burst(innerWidth/2, innerHeight/2, 40) }, 450);
+      setTimeout(()=>seal.remove(), 1300);
+    } else seal.remove();
+  };
+  btn.onclick = () => done(true);
+  seal.querySelector('.seal-skip').onclick = () => done(false);
+  addEventListener('keydown', onKey);
+  return true;
+}
+
+/* ---- Global listeners (ทำงานเฉพาะตอน active) ---- */
+addEventListener('resize', resize);
+addEventListener('pointermove', e => { const g=document.getElementById('cursorGlow'); if(g){ g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px' } });
+addEventListener('click', e => { if(active && e.target.closest('a,button,.thumb,.chip,.day,.game')) burst(e.clientX,e.clientY) });
+const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let kp=0;
+addEventListener('keydown', e => {
+  if(!active) return;
+  kp = (e.key===K[kp]) ? kp+1 : (e.key===K[0]?1:0);
+  if(kp===K.length){
+    kp=0; boost=200;
+    document.body.classList.add('limit-break'); shake(1200);
+    const t=document.createElement('div'); t.className='lb-text'; t.textContent='限界突破'; document.body.appendChild(t);
+    burst(innerWidth/2,innerHeight/2,60);
+    setTimeout(()=>{ document.body.classList.remove('limit-break'); t.remove() },1600);
+  }
+});
+
+/* ---- Public API ---- */
+function on({intro=false}={}){
+  if(active) return; active = true;
+  document.body.classList.add('fx');
+  addEl('<div class="scanlines"></div>');
+  addEl('<div class="cursor-glow" id="cursorGlow"></div>');
+  const hero = document.querySelector('.hero');
+  if(hero) addEl(`<div class="hero-circle">${magicCircle()}</div>`, hero, true);
+  swapHero();
+  ['#view-home','#view-about'].forEach(v=>{
+    let i=0;
+    document.querySelectorAll(`${v} .sec-head .eyebrow`).forEach(e=>e.insertAdjacentHTML('afterbegin',`<span class="chap">第${KN[i++]||i}章</span>`));
+  });
+  if(!reduce) startEmbers();
+  if(!(intro && showIntro())){ shake(); setTimeout(()=>burst(innerWidth/2, innerHeight/3, 36), 30) }
+}
+function off(){
+  if(!active) return; active = false;
+  cancelAnimationFrame(raf); raf = 0; cv = cx = null;
+  els.forEach(el=>el.remove()); els = [];
+  document.querySelectorAll('.chap,.spark,.lb-text').forEach(el=>el.remove());
+  restoreHero();
+  document.documentElement.style.overflow = '';
+  document.body.classList.remove('fx','shake','limit-break');
+}
+return { on, off, get active(){ return active } };
+})();
+
+</script>
+<script>
+/* ================= Config ================= */
+const CATS  = {anime:'อนิเมะ', game:'เกม', talk:'พูดคุย'};
+const TYPES = {video:'วิดีโอ', short:'Short', clip:'คลิป', post:'โพสต์'};
+const ICON  = {anime:'🎌', game:'🎮', talk:'💬'};
+const TEAM = [
+  {name:'Kaito', role:'Founder / Anime Reviewer', bio:'ดูอนิเมะมาแล้วกว่า 800 เรื่อง'},
+  {name:'Mint',  role:'Game Streamer', bio:'สาย FPS และ RPG ไลฟ์ทุกคืนวันศุกร์'},
+  {name:'Boss',  role:'Video Editor', bio:'ทำไฮไลต์และ Shorts ทั้งหมดของช่อง'},
+  {name:'Fern',  role:'Community Manager', bio:'ดูแล Discord และโพสต์อัปเดต'},
+];
+
+/* ================= Storage ================= */
+const KEY = 'channelhub_v3';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) }catch(e){ return null } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)) }catch(e){} }
+
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x };
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const uid = () => Math.random().toString(36).slice(2,9);
+
+function seed(){
+  const now = new Date(), t = ymd(now);
+  const s = new Date(now - 60*60*1000), e = new Date(+now + 60*60*1000);
+  return {
+    schedule:[
+      {id:uid(),name:'Mint', date:t, start:hm(s), end:hm(e), title:'Elden Ring DLC บุกบอสลับ', cat:'game', url:'https://www.youtube.com/@langkhaobois/live'},
+      {id:uid(),name:'Kaito',date:t, start:'21:00', end:'23:00', title:'คุยอนิเมะซีซันนี้ เรื่องไหนต้องดู', cat:'anime', url:''},
+      {id:uid(),name:'Mint', date:ymd(addDays(now,1)), start:'20:00', end:'23:00', title:'Valorant เล่นกับคนดู', cat:'game', url:''},
+      {id:uid(),name:'Fern', date:ymd(addDays(now,2)), start:'19:00', end:'20:30', title:'Q&A ตอบคำถามคนดู', cat:'talk', url:''},
+      {id:uid(),name:'Kaito',date:ymd(addDays(now,4)), start:'20:00', end:'22:00', title:'Watch party อนิเมะตอนใหม่', cat:'anime', url:''},
+      {id:uid(),name:'Boss', date:ymd(addDays(now,-1)), start:'20:00', end:'22:00', title:'ตัดต่อสด เบื้องหลังทำคลิป', cat:'talk', url:''},
+    ],
+    content:[
+      {id:uid(),title:'🔴วันนี้ Aha ทำอะไรว่ะ ?? (Honkai: Star Rail x Zzz เนื้อเรื่อง 4.8)',cat:'game',type:'video',yt:'https://youtu.be/iyEuGRH7LV8',date:'2026-12-22',desc:'ไลฟ์เล่นเนื้อเรื่อง Honkai: Star Rail 4.8'},
+      {id:uid(),title:'สาวม้าที่ผมไม่อาจเข้าใจชุดได้ #umamusume',cat:'game',type:'short',yt:'https://youtu.be/wjD0Hh15W9A',date:'2026-12-22',desc:''},
+      {id:uid(),title:'คุยดราม่า กกน. Silver Palace (เนื้อเรื่องไม่ได้เล่น)',cat:'game',type:'video',yt:'https://youtu.be/iu6gdvbk-rY',date:'2026-12-21',desc:'คุยดราม่าในคอมมูนิตี้เกม'},
+      {id:uid(),title:'จัด Tier Anime 2026 ทุกเรื่องที่เราดู เข้มๆยาวๆสไตล์หลังเขา',cat:'anime',type:'video',yt:'https://youtu.be/sYAdfEpNbIU',date:'2026-12-21',desc:'จัดอันดับอนิเมะทุกเรื่องที่ดูในปี 2026'},
+      {id:uid(),title:'มือใหม่ Nikke ครั้งแรก! คนดูโหวตอยากให้ผมมาลอง จะผ่านหรือจะ drop',cat:'game',type:'video',yt:'https://youtu.be/MLsxYRuIkpc',date:'2026-12-21',desc:'คนดูโหวตให้ลองเล่น Nikke ครั้งแรก'},
+      {id:uid(),title:'ถุงน่องนั้น จำเป็นต่อเนื้อเรื่อง #umamusume',cat:'game',type:'short',yt:'https://youtu.be/09f2FNmsbaE',date:'2026-12-21',desc:''},
+      {id:uid(),title:'โหวตเมะที่สุดแห่งปี | ดูผลโหวตเกมของช่อง',cat:'anime',type:'clip',yt:'https://youtu.be/HDPSy8MW5HY',date:'2026-12-21',desc:'ดูผลโหวตอนิเมะและเกมแห่งปีจากคนดูของช่อง'},
+      {id:uid(),title:'ผู้ชายก็ไม่ได้ชอบที่ ZZZ ขายกูนกันทุกคน #zenlesszonezero',cat:'game',type:'short',yt:'https://youtu.be/fGWiZz7Wz6Q',date:'2026-12-20',desc:''},
+      {id:uid(),title:'Uwufufu คุยเพลง ost เกมเก่าๆ ที่ผมก็ยังไม่รู้ว่าจะมีเพลงจากเกมไหนบ้าง',cat:'game',type:'clip',yt:'https://youtu.be/XaDt5oHQrTw',date:'2026-12-19',desc:'ไลฟ์ Uwufufu คุยเพลง OST เกมเก่า'},
+      {id:uid(),title:'วิถีทำลายสุดแอ็คของไอเซ็น #bleach',cat:'anime',type:'short',yt:'https://youtu.be/NlegI5TVKk0',date:'2026-12-19',desc:''},
+      {id:uid(),title:'Avengers: Doomsday คะแนน 2 Doom Burger? | มีสปอย',cat:'talk',type:'video',yt:'https://youtu.be/YSZiaAY_5CE',date:'2026-12-18',desc:'รีวิว Avengers: Doomsday (มีสปอยล์)'},
+      {id:uid(),title:'ใครคือคนดำสุดแกร่งใน Bleach? #anime',cat:'anime',type:'short',yt:'https://youtu.be/ARrUSJbWbG0',date:'2026-12-18',desc:''},
+      {id:uid(),title:'รู้จักเซเลบี้ใน 1 นาที #pokemon',cat:'game',type:'short',yt:'https://youtu.be/WnrtCscAhgw',date:'2026-12-16',desc:''},
+      {id:uid(),title:'ประกาศ: ตารางไลฟ์ช่วงปีใหม่',cat:'talk',type:'post',yt:'',date:'2026-12-17',desc:'ช่วง 28 ธ.ค. – 3 ม.ค. เราจะมีไลฟ์พิเศษทุกวัน!\n\n• 28 ธ.ค. — Mint ไลฟ์เกมยาว 6 ชม.\n• 31 ธ.ค. — Countdown ปีใหม่ ทุกคนในทีม\n• 1 ม.ค. — แจกของรางวัลในไลฟ์\n\nกดกระดิ่งไว้ไม่พลาดนะ 🔔'},
+      {id:uid(),title:'โหวตอนิเมะที่อยากให้รีวิวต่อ',cat:'anime',type:'post',yt:'',date:'2026-12-08',desc:'อยากให้รีวิวเรื่องไหนต่อ คอมเมนต์มาได้เลย!\n\n1. เรื่อง A\n2. เรื่อง B\n3. เรื่อง C\n\nเรื่องที่ได้โหวตมากที่สุดจะได้รีวิวสัปดาห์หน้า'},
+    ]
+  };
+}
+let DB = seed();
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ytId(v){
+  if(!v) return '';
+  const m = String(v).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+}
+const safeUrl = u => /^https?:\/\//i.test(u||'');
+const thDate = s => new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+function status(r){
+  const now = new Date();
+  const s = new Date(`${r.date}T${r.start}`), e = new Date(`${r.date}T${r.end}`);
+  if(e < s) e.setDate(e.getDate()+1);           // ข้ามเที่ยงคืน
+  if(now >= s && now <= e) return 'live';
+  return now < s ? 'soon' : 'done';
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800) }
+
+function thumbHTML(c){
+  const id = ytId(c.yt);
+  const img = safeUrl(c.img) ? `<img src="${esc(c.img)}" alt="" loading="lazy">`
+    : id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`
+    : c.type==='post' ? `<div class="post-ph"><span>${ICON[c.cat]||'📝'}</span><b>${esc(c.title)}</b></div>`
+    : `<div class="ph">${ICON[c.cat]||'▶'}</div>`;
+  return `<div class="thumb" onclick="play('${c.id}')">${img}
+    <div class="badge"><span class="tag o">${esc(TYPES[c.type])}</span><span class="tag">${esc(CATS[c.cat])}</span></div>
+    <div class="play"><i>${c.type==='post'?'📖':'▶'}</i></div></div>`;
+}
+
+/* ================= Render: Featured ================= */
+function renderFeatured(){
+  const c = DB.content.filter(x=>x.type==='video').sort((a,b)=>b.date.localeCompare(a.date))[0] || DB.content[0];
+  if(!c){ $('#featured').innerHTML=''; return }
+  $('#featured').innerHTML = thumbHTML(c) + `<div class="meta"><div class="eyebrow" style="font-size:.72rem">คลิปล่าสุด</div><b>${esc(c.title)}</b></div>`;
+}
+
+/* ================= Render: Live ================= */
+let selDay = ymd(new Date());
+function renderWeek(){
+  const today = new Date(), dates = new Set(DB.schedule.map(r=>r.date));
+  let h = '';
+  for(let i=-1;i<6;i++){
+    const d = addDays(today,i), k = ymd(d);
+    const label = i===0 ? 'วันนี้' : d.toLocaleDateString('th-TH',{weekday:'short'});
+    h += `<div class="day ${k===selDay?'active':''} ${dates.has(k)?'has':''}" onclick="selDay='${k}';renderLive()"><small>${label}</small><b>${d.getDate()}</b></div>`;
+  }
+  $('#week').innerHTML = h;
+}
+function renderLive(){
+  renderWeek();
+  const rows = DB.schedule.filter(r=>r.date===selDay).sort((a,b)=>a.start.localeCompare(b.start));
+  const ST = {live:['st-live','<span class="dot" style="width:7px;height:7px"></span> กำลังไลฟ์'], soon:['st-soon','⏰ เร็ว ๆ นี้'], done:['st-done','จบแล้ว']};
+  $('#liveBody').innerHTML = rows.length ? rows.map(r=>{
+    const s = status(r);
+    return `<tr class="${s==='live'?'is-live':''}">
+      <td data-l="เวลา"><b>${esc(r.start)}</b> <span class="muted">– ${esc(r.end)}</span></td>
+      <td><div class="who"><div class="avatar">${esc(r.name[0]||'?')}</div><b>${esc(r.name)}</b></div></td>
+      <td data-l="หัวข้อ">${esc(r.title)}</td>
+      <td data-l="หมวด">${ICON[r.cat]||''} ${esc(CATS[r.cat]||'')}</td>
+      <td><span class="status ${ST[s][0]}">${ST[s][1]}</span></td>
+      <td>${r.url && s!=='done' ? `<a class="btn btn-sm ${s==='live'?'btn-primary':''}" href="${esc(r.url)}" target="_blank" rel="noopener">${s==='live'?'ดูไลฟ์':'แจ้งเตือน'}</a>`:''}</td>
+    </tr>`}).join('') : `<tr><td colspan="6" class="empty">ไม่มีไลฟ์ในวันนี้ 💤</td></tr>`;
+
+  // ticker
+  const live = DB.schedule.filter(r=>status(r)==='live');
+  $('#liveBar').hidden = !live.length;
+  $('#liveBarText').textContent = live.map(r=>`${r.name} — ${r.title}`).join('  •  ');
+  // stats
+  const wkEnd = ymd(addDays(new Date(),6)), today = ymd(new Date());
+  $('#statLive').textContent = DB.schedule.filter(r=>r.date>=today && r.date<=wkEnd).length;
+}
+
+/* ================= Render: Content ================= */
+let fCat='all', fType='all';
+function renderChips(){
+  const catCount = k => DB.content.filter(c=>k==='all'||c.cat===k).length;
+  $('#catChips').innerHTML = [['all','ทั้งหมด'],...Object.entries(CATS)].map(([k,v])=>
+    `<button class="chip ${fCat===k?'active':''}" onclick="fCat='${k}';renderContent()">${ICON[k]||'✨'} ${v} <span style="opacity:.6">${catCount(k)}</span></button>`).join('');
+  $('#typeChips').innerHTML = [['all','ทุกประเภท'],...Object.entries(TYPES)].map(([k,v])=>
+    `<button class="chip ${fType===k?'active':''}" onclick="fType='${k}';renderContent()">${v}</button>`).join('');
+}
+function renderContent(){
+  renderChips();
+  const q = $('#search').value.trim().toLowerCase();
+  const list = DB.content
+    .filter(c=>(fCat==='all'||c.cat===fCat)&&(fType==='all'||c.type===fType)&&(!q||(c.title+c.desc).toLowerCase().includes(q)))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  $('#grid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1">ไม่พบคอนเทนต์</div>`;
+  $('#rail').innerHTML = DB.content.filter(c=>c.type==='short').sort((a,b)=>b.date.localeCompare(a.date)).map(card).join('') || '<div class="empty">ยังไม่มี Shorts</div>';
+  $('#statContent').textContent = DB.content.length;
+  $('#homeLatest').innerHTML = DB.content.filter(c=>c.type!=='post'&&c.type!=='short')
+    .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(card).join('') || '<div class="empty" style="grid-column:1/-1">ยังไม่มีคลิป</div>';
+  renderFeatured();
+}
+const card = c => `<article class="card ${c.type}">${thumbHTML(c)}
+  <div class="body"><h3>${esc(c.title)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}
+  <div class="foot"><span>${thDate(c.date)}</span><span>${ICON[c.cat]||''} ${esc(CATS[c.cat])}</span></div></div></article>`;
+
+/* ================= Modal ================= */
+function play(id){
+  const c = DB.content.find(x=>x.id===id); if(!c) return;
+  const vid = ytId(c.yt);
+  if(c.type==='post'){ openPost(c); return }
+  if(!vid){ if(safeUrl(c.yt)) window.open(c.yt,'_blank','noopener'); else toast('คลิปนี้กำลังจะมา เร็ว ๆ นี้ 🎬'); return }
+  $('#modalBox').className = 'modal-box' + (c.type==='short' ? ' vertical' : '');
+  $('#frame').innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('#mTitle').textContent = c.title;
+  $('#modal').classList.add('open');
+}
+function openPost(c){
+  $('#modalBox').className = 'modal-box post';
+  $('#frame').innerHTML = `<article class="post-view">
+    ${safeUrl(c.img) ? `<img src="${esc(c.img)}" alt="">` : `<div class="post-cover">${ICON[c.cat]||'📝'}</div>`}
+    <div class="pv">
+      <div class="pv-meta"><span class="tag o">โพสต์</span><span class="tag">${ICON[c.cat]||''} ${esc(CATS[c.cat])}</span><span>${thDate(c.date)}</span></div>
+      <h3>${esc(c.title)}</h3>
+      <div class="txt">${esc(c.desc) || '—'}</div>
+    </div></article>`;
+  $('#mTitle').innerHTML = safeUrl(c.yt) ? `<a class="btn btn-primary btn-sm" href="${esc(c.yt)}" target="_blank" rel="noopener">ดูโพสต์ต้นฉบับ ↗</a>` : '';
+  $('#modal').classList.add('open');
+}
+function closeModal(){ $('#modal').classList.remove('open'); $('#frame').innerHTML='' }
+
+/* ================= About ================= */
+$('#team').innerHTML = TEAM.map(m=>`<div class="member"><div class="avatar">${m.name[0]}</div><b>${m.name}</b><br><small>${m.role}</small><p>${m.bio}</p>
+  <div class="socials"><a href="#">YT</a><a href="#">FB</a><a href="#">X</a></div></div>`).join('');
+
+/* ================= Router (หลายหน้าในไฟล์เดียว) ================= */
+function route(){
+  const h = location.hash;
+  let el = null; try{ el = h && !h.startsWith('#/') ? document.querySelector(h) : null }catch(e){}
+  const page = h.startsWith('#/about') || el?.closest('#view-about') ? 'about' : 'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+page));
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on', a.dataset.route===page));
+  $('#menu').classList.remove('open');
+  document.title = page==='about' ? 'About Us — หลังเขาbois' : 'หลังเขาbois';
+  if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));
+  else window.scrollTo(0,0);
+  if(page==='about') animateAbout();
+}
+let counted=false;
+function animateAbout(){
+  if(!counted){
+    counted=true;
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const end=+el.dataset.count, dec=+(el.dataset.dec||0), t0=performance.now();
+      const tick=t=>{ const p=Math.min((t-t0)/1400,1), v=end*(1-Math.pow(1-p,3));
+        el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString(); if(p<1) requestAnimationFrame(tick) };
+      requestAnimationFrame(tick);
+    });
+  }
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+  io.unobserve(e.target);
+}),{threshold:.15}) : null;
+document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('in');el.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%')}));
+
+function pickBudget(v){ const s=$('#budget'); if(s) s.value=v }
+function sendBrief(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const body = `ชื่อ: ${d.name}\nบริษัท: ${d.company}\nอีเมล: ${d.email}\nบริการ: ${d.service}\nงบ: ${d.budget}\n\n${d.msg}`;
+  location.href = `mailto:business@yourchannel.com?subject=${encodeURIComponent('Sponsorship Brief — '+d.company)}&body=${encodeURIComponent(body)}`;
+  toast('กำลังเปิดอีเมล...');
+}
+window.addEventListener('hashchange', route);
+
+/* ================= Init ================= */
+/* ================= โหมด Normal / Effect =================
+   เอฟเฟกต์อยู่ใน effect.css + effect.js (โหลดเมื่อเปิดครั้งแรก)
+   ?fx=1 = เปิด Effect, ?fx=0 = ปิด — ไม่ใส่ = ใช้ค่าที่ผู้ชมเลือกไว้ล่าสุด */
+let fxOn = false, fxLoading = null;
+function loadFx(){ return Promise.resolve() }
+function setFx(on, opts = {}){
+  fxOn = on;
+  try{ localStorage.setItem('fx_mode', on?'1':'0') }catch(e){}
+  const b = $('#fxToggle'); b.classList.toggle('on', on);
+  if(on){
+    b.classList.add('loading');
+    loadFx().then(()=>{ b.classList.remove('loading'); if(fxOn) FX.on(opts) })
+            .catch(()=>{ b.classList.remove('loading','on'); fxOn=false; toast('โหลดไฟล์ effect ไม่สำเร็จ') });
+  } else if(window.FX) FX.off();
+}
+$('#fxToggle').addEventListener('click', ()=>setFx(!fxOn));
+(function(){
+  const q = new URLSearchParams(location.search).get('fx');
+  let start = false;
+  if(q !== null) start = q === '1';
+  else { try{ start = localStorage.getItem('fx_mode') === '1' }catch(e){} }
+  if(start) setFx(true, {intro:true});
+})();
+
+route();
+$('#search').addEventListener('input', renderContent);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal() } });
+renderLive(); renderContent();
+setInterval(renderLive, 60*1000);   // อัปเดตสถานะ LIVE ทุกนาที
+</script>
+</body>
+</html>
