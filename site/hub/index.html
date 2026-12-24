@@ -260,6 +260,7 @@ footer a:hover{color:var(--o)}
       <a href="#community" data-sec="community">COMMUNITY</a>
       <a href="#merch" data-sec="merch">MERCH / LOOTBAR</a>
       <a href="#team" data-sec="team">ABOUT TEAM</a>
+      <a href="../#/vote">VOTE / REQUEST</a>
     </nav>
     <div class="tools">
       <button class="ibtn hide-m" title="ค้นหา" onclick="focusSearch()"><svg class="ic"><use href="#i-search"/></svg></button>
@@ -429,13 +430,13 @@ const LIVE = [
   {date:'2026-12-31', start:'22:00', end:'00:30', title:'Countdown ปีใหม่ + ประกาศผล Anime Award', name:'ทีมงานหลังเขา'},
 ];
 
-const CATS = {all:'All', esports:'Esports', game:'Game', anime:'Anime & J-Culture', talk:'Talk', short:'Shorts'};
+const CATS = {all:'All', esports:'Esports', game:'Game', anime:'Anime & J-Culture', talk:'Talk', lifestyle:'Lifestyle', short:'Shorts'};
 
 /* ================= Data ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ytId = v => { if(!v) return ''; const m=String(v).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(v)?v:'') };
-let shared = null;
+let shared = null; try{ shared = JSON.parse(localStorage.getItem('channelhub_v4')) }catch(e){}
 const CONTENT = (shared && shared.content ? shared.content : SEED).filter(c=>c.type!=='post' && ytId(c.yt)).map((c,i)=>({...c,_i:i,vid:ytId(c.yt)}));
 const SCHEDULE = shared && shared.schedule ? shared.schedule : LIVE;
 const ago = d => { const n=Math.round((Date.now()-new Date(d+'T12:00'))/864e5); return n<=0?'today':n===1?'1d ago':n<7?n+'d ago':n<30?Math.floor(n/7)+'w ago':Math.floor(n/30)+'mo ago' };
@@ -478,7 +479,7 @@ function drawGrid(){
   const isShort = filter==='short';
   const list = CONTENT.filter(c=> match(c) && (isShort ? c.type==='short' : c.type!=='short' && (filter==='all' || c.cat===filter))).sort(byDate);
   $('#grid').classList.toggle('sgrid', isShort);
-  $('#grid').innerHTML = list.length ? list.map(c=>card(c)).join('') : `<div class="empty">${filter==='esports'?'คอนเทนต์ Esports กำลังมา — stay tuned //':'ไม่พบคอนเทนต์'}</div>`;
+  $('#grid').innerHTML = list.length ? list.map(c=>card(c)).join('') : `<div class="empty">${filter==='esports'?'คอนเทนต์ Esports กำลังมา — stay tuned //':filter==='lifestyle'?'คอนเทนต์ Lifestyle กำลังมา — ส่ง request ได้ที่หน้าโหวต //':'ไม่พบคอนเทนต์'}</div>`;
   const shorts = filter==='all' ? CONTENT.filter(c=>c.type==='short' && match(c)).sort(byDate) : [];
   $('#shortsWrap').hidden = !shorts.length;
   $('#shortsRail').innerHTML = shorts.map(c=>card(c)).join('');
@@ -492,7 +493,7 @@ function renderSched(){
   const today = new Date().toISOString().slice(0,10);
   const rows = SCHEDULE.filter(r=>r.date>=today || status(r)==='live').sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,6);
   const L = {live:'● ON AIR',soon:'UPCOMING',done:'ENDED'};
-  $('#sched').innerHTML = `<div class="shead"><b>LIVE SCHEDULE // ตารางไลฟ์</b></div>` +
+  $('#sched').innerHTML = `<div class="shead"><b>LIVE SCHEDULE // ตารางไลฟ์</b><a href="../?fx=0#live">ดูทั้งหมด ↗</a></div>` +
     (rows.length ? rows.map(r=>{ const st=status(r), d=new Date(r.date+'T00:00');
       return `<div class="srow"><div class="d">${d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}<small>${esc(r.start)}–${esc(r.end)}</small></div>
         <div class="t">${esc(r.title)}<small>${esc(r.name)}</small></div><span class="onair ${st}">${L[st]}</span></div>` }).join('')

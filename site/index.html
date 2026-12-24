@@ -206,6 +206,78 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--orange);color:#000;padding:10px 20px;border-radius:999px;font-weight:600;z-index:200;transition:.3s}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
+/* ---------- Vote & Request ---------- */
+[hidden]{display:none!important}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.v-hero{padding:64px 0 32px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 50% 60% at 85% 0%,rgba(255,122,26,.16),transparent 70%)}
+.v-title{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:8px 0 12px}
+.v-title em{font-style:normal;color:var(--orange)}
+.v-jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.demo-note{margin-top:20px;font-size:.82rem;color:var(--muted);background:var(--card);border:1px dashed #3a3a42;border-radius:10px;padding:10px 14px;max-width:760px}
+.polls{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.poll{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px}
+.poll.open{border-color:#3a1d08}
+.poll-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem}
+.pill2{padding:3px 10px;border-radius:999px;font-weight:600;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.pill2.on{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#86efac}
+.pill2.warn{color:var(--orange2);border-color:#3a1d08;background:var(--orange-soft)}
+.poll h3{font-size:1.15rem;line-height:1.35}
+.poll > p{color:var(--muted);font-size:.9rem;margin-top:-6px}
+.p-opts{display:flex;flex-direction:column;gap:8px}
+.p-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.15s;font-size:.92rem}
+.p-opt:hover{border-color:var(--orange)}
+.p-opt .box{width:18px;height:18px;border-radius:50%;border:2px solid #52525b;flex:none;display:grid;place-items:center;font-size:.7rem}
+.p-opt.multi .box{border-radius:5px}
+.p-opt.sel{border-color:var(--orange);background:var(--orange-soft)}
+.p-opt.sel .box{border-color:var(--orange);background:var(--orange);color:#000}
+.p-opt[disabled]{opacity:.55;cursor:default}
+.p-res{position:relative;padding:10px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;font-size:.92rem;display:flex;justify-content:space-between;gap:10px}
+.p-res .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,122,26,.28),rgba(255,122,26,.1));transition:width .8s}
+.p-res span,.p-res b{position:relative}
+.p-res.mine{border-color:var(--orange)}
+.p-res.win{border-color:rgba(34,197,94,.6)}
+.p-res.win .fill{background:linear-gradient(90deg,rgba(34,197,94,.3),rgba(34,197,94,.1))}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.p-suggest{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.p-suggest input,.rq-tools select{flex:1;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);outline:none;font-size:.88rem}
+.p-suggest input:focus{border-color:var(--orange)}
+.rq-grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.rq-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0!important;position:sticky;top:84px;grid-template-columns:1fr!important}
+.rq-legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rq-st{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st-new{background:#26262b;color:var(--muted)}
+.st-seen{background:rgba(96,165,250,.14);color:#93c5fd}
+.st-doing{background:var(--orange-soft);color:var(--orange2)}
+.st-ok{background:rgba(34,197,94,.14);color:#86efac}
+.st-no{background:rgba(239,68,68,.12);color:#fca5a5}
+.rq-tools{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.rq-tools select{flex:none}
+.rq-list{display:flex;flex-direction:column;gap:10px}
+.rq{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rq.is-done{border-color:rgba(34,197,94,.3)}
+.plus{flex:none;width:54px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0;transition:.15s;align-self:flex-start}
+.plus b{font-size:.8rem;color:var(--dim)}
+.plus span{font-weight:700}
+.plus:hover{border-color:var(--orange)}
+.plus.on{border-color:var(--orange);background:var(--orange-soft)}
+.plus.on b,.plus.on span{color:var(--orange)}
+.plus[disabled]{opacity:.4;cursor:default}
+.rq-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rq-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag2{font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.rq h4{font-size:1rem;line-height:1.4}
+.rq-body > p{font-size:.88rem;color:var(--muted)}
+.rq-reply{margin-top:6px;font-size:.86rem;background:var(--bg2);border-left:3px solid var(--orange);border-radius:6px;padding:8px 12px}
+.rq-reply b{color:var(--orange2)}
+.rq-reply a{color:var(--orange);margin-left:6px;font-weight:600}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vt a{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.2s}
+.vt a:hover{border-color:var(--orange);transform:translateY(-3px)}
+.vt .ico{font-size:2rem}
+.vt b{display:block;font-size:1.1rem}
+.vt span{color:var(--muted);font-size:.88rem}
+@media (max-width:860px){.rq-grid{grid-template-columns:1fr}.rq-form{position:static}.vt{grid-template-columns:1fr}.polls{grid-template-columns:1fr}}
+
 /* ---------- Effect toggle ---------- */
 .fx-toggle .fx-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:.2s}
 .fx-toggle.on{border-color:var(--orange);color:var(--orange);background:var(--orange-soft)}
@@ -485,10 +557,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#live">ตารางไลฟ์</a>
       <a href="#content">คอนเทนต์</a>
       <a href="#shorts">Shorts</a>
+      <a href="#/vote" data-route="vote">โหวต & Request</a>
       <a href="#/about" data-route="about">เกี่ยวกับเรา / ร่วมงาน</a>
     </nav>
     <div class="nav-right">
       <button class="btn btn-sm fx-toggle" id="fxToggle" title="สลับโหมด Normal / Effect"><span class="fx-dot"></span>✦ Effect</button>
+      <button class="btn btn-sm" id="adminBtn" onclick="openAdmin()" hidden>⚙ หลังบ้าน</button>
       <a class="btn btn-primary btn-sm hide-m" href="https://www.youtube.com/@langkhaobois?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>
       <button class="btn btn-sm burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     </div>
@@ -568,12 +642,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- Vote teaser -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Community</div><h2>คนดูเลือกได้</h2></div></div>
+    <div class="vt">
+      <a href="#/vote"><span class="ico">🗳</span><div><b>โหวตเกม / อนิเมะต่อไป</b><span id="vtPoll">ดูโพลที่เปิดอยู่</span></div></a>
+      <a href="#requests"><span class="ico">📮</span><div><b>Request board</b><span>เสนอสิ่งที่อยากดู กด +1 ให้เรื่องที่ชอบ แล้วดูว่าทีมงานตอบแล้วหรือยัง</span></div></a>
+    </div>
+  </div>
+</section>
+
 <div class="wrap" style="margin-top:72px">
   <div class="cta">
     <div><h2>อย่าพลาดไลฟ์ครั้งต่อไป</h2><p>กด Subscribe และเปิดกระดิ่งแจ้งเตือนบน YouTube</p></div>
     <a class="btn" href="https://www.youtube.com/@langkhaobois?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe บน YouTube</a>
   </div>
 </div>
+</main>
+
+<!-- ===================== VOTE / REQUEST PAGE ===================== -->
+<main id="view-vote" class="view">
+<section class="v-hero">
+  <div class="wrap">
+    <div class="eyebrow">Community</div>
+    <h1 class="v-title">โหวต & <em>Request</em></h1>
+    <p class="muted">เลือกเกมที่อยากให้เล่น อนิเมะที่อยากให้รีวิว หรือเสนอคอนเทนต์ที่อยากดู ทีมงานอ่านทุกเรื่อง และอัปเดตสถานะให้เห็นตรงนี้</p>
+    <div class="v-jump"><a class="btn btn-primary" href="#polls">🗳 โพลที่เปิดอยู่</a><a class="btn" href="#requests">📮 Request board</a></div>
+    <div class="demo-note">🧪 โหมดสาธิต: โหวตและ request เก็บใน browser นี้เท่านั้น · เวอร์ชันจริงจะ login ด้วย Discord (1 บัญชี = 1 โหวต) และทุกคนเห็นผลชุดเดียวกัน</div>
+  </div>
+</section>
+<section id="polls">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Polls</div><h2>โพลที่แอดมินเปิด</h2></div><span class="muted" style="font-size:.85rem">เสนอตัวเลือกเพิ่มได้ · แอดมินอนุมัติก่อนขึ้นโพล</span></div>
+    <div class="polls" id="pollList"></div>
+  </div>
+</section>
+<section id="requests" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Request Board</div><h2>อยากให้เล่น อยากให้ดู บอกมาได้</h2></div></div>
+    <div class="rq-grid">
+      <form class="form rq-form" onsubmit="submitRequest(event)">
+        <div class="full"><b>📮 ส่ง Request / Feedback</b></div>
+        <div class="full"><label>ประเภท</label><select name="kind" id="rqKindSel"></select></div>
+        <div class="full"><label>หัวข้อ</label><input name="title" required maxlength="80" placeholder="เช่น อยากให้ลอง Blue Archive"></div>
+        <div class="full"><label>รายละเอียด (ไม่บังคับ)</label><textarea name="detail" rows="3" maxlength="400"></textarea></div>
+        <div class="full"><label>ชื่อเล่น / Discord (ไม่บังคับ)</label><input name="name" maxlength="40"></div>
+        <div class="full"><button class="btn btn-primary" style="width:100%;justify-content:center">ส่ง →</button></div>
+        <div class="full"><small class="muted">Request ใหม่จะขึ้นบอร์ดหลังทีมงานตรวจ · Feedback เห็นเฉพาะทีมงาน</small></div>
+      </form>
+      <div>
+        <div class="rq-legend" id="rqLegend"></div>
+        <div class="rq-tools"><div class="chips" id="rqKinds"></div>
+          <select id="rqSort" onchange="rqSort=this.value;renderRequests()"><option value="plus">▲ +1 มากสุด</option><option value="new">ใหม่สุด</option></select></div>
+        <div class="rq-list" id="rqList"></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ===================== ABOUT / MEDIA KIT PAGE ===================== -->
@@ -844,6 +970,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
+<!-- Admin drawer -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><b>⚙ หลังบ้าน (Admin)</b><button class="btn btn-sm" onclick="closeAdmin()">✕</button></div>
+  <div class="drawer-tabs">
+    <button class="chip active" data-tab="live" onclick="adminTab('live')">ตารางไลฟ์</button>
+    <button class="chip" data-tab="content" onclick="adminTab('content')">คอนเทนต์</button>
+    <button class="chip" data-tab="polls" onclick="adminTab('polls')">โพล</button>
+    <button class="chip" data-tab="requests" onclick="adminTab('requests')">Request</button>
+    <button class="chip" data-tab="data" onclick="adminTab('data')">ข้อมูล</button>
+  </div>
+  <div class="drawer-body" id="adminBody"></div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
@@ -1002,7 +1140,7 @@ function on({intro=false}={}){
   const hero = document.querySelector('.hero');
   if(hero) addEl(`<div class="hero-circle">${magicCircle()}</div>`, hero, true);
   swapHero();
-  ['#view-home','#view-about'].forEach(v=>{
+  ['#view-home','#view-vote','#view-about'].forEach(v=>{
     let i=0;
     document.querySelectorAll(`${v} .sec-head .eyebrow`).forEach(e=>e.insertAdjacentHTML('afterbegin',`<span class="chap">第${KN[i++]||i}章</span>`));
   });
@@ -1024,9 +1162,9 @@ return { on, off, get active(){ return active } };
 </script>
 <script>
 /* ================= Config ================= */
-const CATS  = {anime:'อนิเมะ', game:'เกม', talk:'พูดคุย'};
+const CATS  = {anime:'อนิเมะ', game:'เกม', talk:'พูดคุย', lifestyle:'ไลฟ์สไตล์'};
 const TYPES = {video:'วิดีโอ', short:'Short', clip:'คลิป', post:'โพสต์'};
-const ICON  = {anime:'🎌', game:'🎮', talk:'💬'};
+const ICON  = {anime:'🎌', game:'🎮', talk:'💬', lifestyle:'☕'};
 const TEAM = [
   {name:'Kaito', role:'Founder / Anime Reviewer', bio:'ดูอนิเมะมาแล้วกว่า 800 เรื่อง'},
   {name:'Mint',  role:'Game Streamer', bio:'สาย FPS และ RPG ไลฟ์ทุกคืนวันศุกร์'},
@@ -1035,7 +1173,7 @@ const TEAM = [
 ];
 
 /* ================= Storage ================= */
-const KEY = 'channelhub_v3';
+const KEY = 'channelhub_v4';
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) }catch(e){ return null } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)) }catch(e){} }
 
@@ -1073,10 +1211,39 @@ function seed(){
       {id:uid(),title:'รู้จักเซเลบี้ใน 1 นาที #pokemon',cat:'game',type:'short',yt:'https://youtu.be/WnrtCscAhgw',date:'2026-12-16',desc:''},
       {id:uid(),title:'ประกาศ: ตารางไลฟ์ช่วงปีใหม่',cat:'talk',type:'post',yt:'',date:'2026-12-17',desc:'ช่วง 28 ธ.ค. – 3 ม.ค. เราจะมีไลฟ์พิเศษทุกวัน!\n\n• 28 ธ.ค. — Mint ไลฟ์เกมยาว 6 ชม.\n• 31 ธ.ค. — Countdown ปีใหม่ ทุกคนในทีม\n• 1 ม.ค. — แจกของรางวัลในไลฟ์\n\nกดกระดิ่งไว้ไม่พลาดนะ 🔔'},
       {id:uid(),title:'โหวตอนิเมะที่อยากให้รีวิวต่อ',cat:'anime',type:'post',yt:'',date:'2026-12-08',desc:'อยากให้รีวิวเรื่องไหนต่อ คอมเมนต์มาได้เลย!\n\n1. เรื่อง A\n2. เรื่อง B\n3. เรื่อง C\n\nเรื่องที่ได้โหวตมากที่สุดจะได้รีวิวสัปดาห์หน้า'},
+      {id:uid(),title:'หมวดใหม่! Lifestyle — ชีวิตนอกจอของทีมหลังเขา',cat:'lifestyle',type:'post',yt:'',date:'2026-12-23',desc:'เร็ว ๆ นี้: เปิดโต๊ะคอม ของสะสม และเบื้องหลังการทำคลิป\n\nอยากดูอะไร ส่ง request ได้ที่หน้า "โหวต & Request" เลย'},
+    ],
+    polls:[
+      {id:uid(),title:'เกมต่อไปที่จะเล่นในไลฟ์',desc:'เกมที่ได้โหวตมากสุดจะเริ่มไลฟ์หลังปีใหม่',cat:'game',max:1,closes:ymd(addDays(now,5)),show:'live',allowSuggest:true,open:true,options:[
+        {id:uid(),label:'Blue Archive (เนื้อเรื่องหลัก)',votes:128,approved:true},
+        {id:uid(),label:'Wuthering Waves',votes:96,approved:true},
+        {id:uid(),label:'Persona 3 Reload',votes:71,approved:true},
+        {id:uid(),label:'Elden Ring Nightreign',votes:44,approved:true},
+        {id:uid(),label:'Monster Hunter Wilds',votes:0,approved:false,by:'viewer'}]},
+      {id:uid(),title:'อนิเมะที่อยากให้รีวิว ซีซันหน้า',desc:'เลือกได้ 2 เรื่อง · เฉลยผลในไลฟ์ตอนปิดโหวต',cat:'anime',max:2,closes:ymd(addDays(now,10)),show:'closed',allowSuggest:true,open:true,options:[
+        {id:uid(),label:'Frieren ซีซัน 2',votes:88,approved:true},
+        {id:uid(),label:'Jujutsu Kaisen ภาคใหม่',votes:75,approved:true},
+        {id:uid(),label:'Oshi no Ko ซีซัน 3',votes:52,approved:true},
+        {id:uid(),label:'Dandadan ซีซัน 3',votes:47,approved:true}]},
+      {id:uid(),title:'เกมแห่งปีของช่อง 2026',desc:'ผลโหวตจากคอมมูนิตี้',cat:'game',max:1,closes:'2026-12-20',show:'closed',allowSuggest:false,open:false,options:[
+        {id:uid(),label:'Honkai: Star Rail',votes:214,approved:true},
+        {id:uid(),label:'Zenless Zone Zero',votes:176,approved:true},
+        {id:uid(),label:'Umamusume',votes:133,approved:true},
+        {id:uid(),label:'Goddess of Victory: Nikke',votes:98,approved:true}]},
+    ],
+    requests:[
+      {id:uid(),kind:'game',title:'อยากให้ลอง Blue Archive เนื้อเรื่องหลัก',detail:'เนื้อเรื่องดีมาก อยากเห็นรีแอคชัน',name:'Sensei_TH',date:ymd(addDays(now,-6)),plus:42,status:'doing',reply:'จัดให้หลังปีใหม่ เปิดโพลเลือกเกมอยู่ด้วยนะ',link:'',approved:true,private:false},
+      {id:uid(),kind:'anime',title:'จัดอันดับอนิเมะทั้งปี 2026',detail:'',name:'otaku_bkk',date:ymd(addDays(now,-12)),plus:35,status:'done',reply:'ลงแล้ว! คลิปยาวสไตล์หลังเขา',link:'https://youtu.be/sYAdfEpNbIU',approved:true,private:false},
+      {id:uid(),kind:'lifestyle',title:'อยากเห็นโต๊ะคอม / setup ของพี่ ๆ',detail:'จอ เก้าอี้ ไมค์ ใช้อะไรกันบ้าง',name:'',date:ymd(addDays(now,-3)),plus:18,status:'seen',reply:'',link:'',approved:true,private:false},
+      {id:uid(),kind:'game',title:'Nikke เล่นต่อไหมครับ',detail:'หลังจากคลิปมือใหม่',name:'commander01',date:ymd(addDays(now,-2)),plus:12,status:'new',reply:'',link:'',approved:true,private:false},
+      {id:uid(),kind:'other',title:'ไลฟ์ watch party อนิเมะตอนใหม่',detail:'',name:'',date:ymd(addDays(now,-1)),plus:9,status:'new',reply:'',link:'',approved:true,private:false},
+      {id:uid(),kind:'game',title:'เล่นเกมผีติดกัน 10 ชั่วโมง',detail:'',name:'night_owl',date:ymd(addDays(now,-8)),plus:5,status:'declined',reply:'ใจไม่ไหวครับ 555 ขอเป็น 2 ชม. พอ',link:'',approved:true,private:false},
+      {id:uid(),kind:'feedback',title:'เสียงไมค์ไลฟ์ล่าสุดเบาไปนิด',detail:'',name:'',date:ymd(addDays(now,-1)),plus:0,status:'seen',reply:'',link:'',approved:false,private:true},
     ]
   };
 }
-let DB = seed();
+let DB = load() || seed();
+if(!DB.polls || !DB.requests){ const s0 = seed(); DB.polls ||= s0.polls; DB.requests ||= s0.requests }
 
 /* ================= Helpers ================= */
 const $ = s => document.querySelector(s);
@@ -1206,15 +1373,268 @@ function closeModal(){ $('#modal').classList.remove('open'); $('#frame').innerHT
 $('#team').innerHTML = TEAM.map(m=>`<div class="member"><div class="avatar">${m.name[0]}</div><b>${m.name}</b><br><small>${m.role}</small><p>${m.bio}</p>
   <div class="socials"><a href="#">YT</a><a href="#">FB</a><a href="#">X</a></div></div>`).join('');
 
+/* ================= Vote & Request =================
+   โหมดสาธิต: ข้อมูลอยู่ใน DB (localStorage) — เวอร์ชันจริงเปลี่ยน save()/ME เป็น Supabase + Discord login */
+const REQ_KINDS = {game:'🎮 เกมที่อยากให้เล่น', anime:'🎌 อนิเมะที่อยากให้ดู', lifestyle:'☕ Lifestyle', other:'💡 อื่น ๆ', feedback:'💬 Feedback (ส่วนตัว)'};
+const RQ_STATUS = {new:['ใหม่','st-new'], seen:['เห็นแล้ว 👀','st-seen'], doing:['กำลังทำ 🔧','st-doing'], done:['ทำแล้ว ✓','st-ok'], declined:['ไม่รับ','st-no']};
+const ME_KEY = 'hk_me_v1';
+let ME = (()=>{ try{ return JSON.parse(localStorage.getItem(ME_KEY)) || {} }catch(e){ return {} } })();
+ME.votes ||= {}; ME.plus ||= {}; ME.mine ||= [];
+const saveMe = () => { try{ localStorage.setItem(ME_KEY, JSON.stringify(ME)) }catch(e){} };
+const pick = {};   // pollId -> Set ของตัวเลือกที่กำลังเลือก
+
+const pollOpen = p => p.open && (!p.closes || new Date(p.closes+'T23:59:59') >= new Date());
+const daysLeft = p => Math.ceil((new Date(p.closes+'T23:59:59') - new Date())/864e5);
+function renderPolls(){
+  const open = DB.polls.filter(pollOpen).length;
+  const vt = $('#vtPoll'); if(vt) vt.textContent = open ? `เปิดโหวตอยู่ ${open} โพล — เลือกเลย!` : 'ดูผลโหวตล่าสุด';
+  const el = $('#pollList'); if(!el) return;
+  const list = [...DB.polls].sort((a,b)=>pollOpen(b)-pollOpen(a));
+  el.innerHTML = list.length ? list.map(pollCard).join('') : '<div class="empty">ยังไม่มีโพล</div>';
+}
+function pollCard(p){
+  const open = pollOpen(p), voted = ME.votes[p.id], sel = pick[p.id] || new Set();
+  const approved = p.options.filter(o=>o.approved);
+  const mineWait = p.options.filter(o=>!o.approved && ME.mine.includes(o.id));
+  const total = approved.reduce((n,o)=>n+o.votes,0), top = Math.max(0,...approved.map(o=>o.votes));
+  const showRes = !open || (p.show==='live' && voted);
+  const d = open ? daysLeft(p) : 0;
+  let rows;
+  if(open && !voted){
+    rows = approved.map(o=>`<button class="p-opt ${p.max>1?'multi':''} ${sel.has(o.id)?'sel':''}" onclick="togglePick('${p.id}','${o.id}')"><span class="box">${sel.has(o.id)?'✓':''}</span>${esc(o.label)}</button>`).join('');
+  } else {
+    rows = approved.map(o=>{
+      const pct = total ? Math.round(o.votes/total*100) : 0, mine = voted && voted.includes(o.id);
+      return showRes
+        ? `<div class="p-res ${mine?'mine':''} ${!open&&o.votes===top&&top>0?'win':''}"><div class="fill" style="width:${pct}%"></div><span>${!open&&o.votes===top&&top>0?'🏆 ':''}${esc(o.label)}${mine?' · ✓ คุณเลือก':''}</span><b>${pct}%</b></div>`
+        : `<div class="p-res ${mine?'mine':''}"><span>${esc(o.label)}</span><b>${mine?'✓':''}</b></div>`;
+    }).join('');
+  }
+  rows += mineWait.map(o=>`<button class="p-opt" disabled><span class="box"></span>${esc(o.label)} <small class="muted">(รอแอดมินอนุมัติ)</small></button>`).join('');
+  const foot = open && !voted
+    ? `<span>เลือกได้ ${p.max} ตัวเลือก</span><button class="btn btn-primary btn-sm" onclick="castVote('${p.id}')" ${sel.size?'':'disabled'}>🗳 โหวต</button>`
+    : showRes ? `<span>${total.toLocaleString()} โหวต</span>${voted?'<span>✓ คุณโหวตแล้ว</span>':''}`
+    : `<span>✓ โหวตแล้ว · ผลจะประกาศเมื่อปิดโหวต</span>`;
+  return `<article class="poll ${open?'open':''}">
+    <div class="poll-top"><span class="pill2 ${open?'on':''}">${open?'● เปิดโหวต':'ปิดโหวตแล้ว'}</span><span class="pill2">${ICON[p.cat]||''} ${esc(CATS[p.cat]||'')}</span>
+      ${open?`<span class="pill2 warn">${d<=1?'ปิดวันนี้':'เหลือ '+d+' วัน'}</span>`:''}${p.show==='closed'&&open?'<span class="pill2">ผลลับจนปิดโหวต</span>':''}</div>
+    <h3>${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}
+    <div class="p-opts">${rows}</div>
+    <div class="p-foot">${foot}</div>
+    ${open&&p.allowSuggest?`<div class="p-suggest"><input id="sg-${p.id}" maxlength="60" placeholder="ไม่มีในตัวเลือก? เสนอเพิ่ม..." onkeydown="if(event.key==='Enter')suggestOption('${p.id}')"><button class="btn btn-sm" onclick="suggestOption('${p.id}')">เสนอ</button></div>`:''}
+  </article>`;
+}
+function togglePick(pid, oid){
+  const p = DB.polls.find(x=>x.id===pid); const s = pick[pid] ||= new Set();
+  if(s.has(oid)) s.delete(oid);
+  else if(p.max===1){ s.clear(); s.add(oid) }
+  else if(s.size >= p.max) return toast(`เลือกได้สูงสุด ${p.max} ตัวเลือก`);
+  else s.add(oid);
+  renderPolls();
+}
+function castVote(pid){
+  const p = DB.polls.find(x=>x.id===pid), s = pick[pid];
+  if(!p || !s || !s.size || ME.votes[pid] || !pollOpen(p)) return;
+  p.options.forEach(o=>{ if(s.has(o.id)) o.votes++ });
+  ME.votes[pid] = [...s]; delete pick[pid];
+  save(); saveMe(); renderPolls(); toast('โหวตแล้ว ขอบคุณครับ 🙏');
+}
+function suggestOption(pid){
+  const p = DB.polls.find(x=>x.id===pid), inp = document.getElementById('sg-'+pid), label = (inp?.value||'').trim();
+  if(!p || !label) return;
+  if(p.options.some(o=>o.label.toLowerCase()===label.toLowerCase())) return toast('มีตัวเลือกนี้อยู่แล้ว');
+  const o = {id:uid(), label, votes:0, approved:false, by:'viewer'};
+  p.options.push(o); ME.mine.push(o.id);
+  save(); saveMe(); renderPolls(); toast('ส่งแล้ว — รอแอดมินอนุมัติ');
+}
+
+let rqKind='all', rqSort='plus';
+function renderRequests(){
+  if(!$('#rqList')) return;
+  if(!$('#rqKindSel').options.length) $('#rqKindSel').innerHTML = Object.entries(REQ_KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const pub = DB.requests.filter(r=>r.approved && !r.private);
+  const all = DB.requests.filter(r=>(r.approved && !r.private) || ME.mine.includes(r.id));
+  const KF = {all:'ทั้งหมด', game:'🎮 เกม', anime:'🎌 อนิเมะ', lifestyle:'☕ Lifestyle', other:'💡 อื่น ๆ'};
+  $('#rqKinds').innerHTML = Object.entries(KF).map(([k,v])=>`<button class="chip ${rqKind===k?'active':''}" onclick="rqKind='${k}';renderRequests()">${v}</button>`).join('');
+  $('#rqLegend').innerHTML = Object.entries(RQ_STATUS).map(([k,[t,c]])=>`<span class="rq-st ${c}">${t} · ${pub.filter(r=>r.status===k).length}</span>`).join('');
+  const list = all.filter(r=>rqKind==='all' || r.kind===rqKind || (rqKind==='other' && r.kind==='feedback'))
+    .sort(rqSort==='plus' ? (a,b)=>b.plus-a.plus || b.date.localeCompare(a.date) : (a,b)=>b.date.localeCompare(a.date));
+  $('#rqList').innerHTML = list.length ? list.map(rqItem).join('') : '<div class="empty">ยังไม่มี request ในหมวดนี้ — เป็นคนแรกเลย!</div>';
+}
+function rqItem(r){
+  const [st,cls] = RQ_STATUS[r.status] || RQ_STATUS.new, pending = !r.approved && !r.private, on = ME.plus[r.id];
+  return `<article class="rq ${r.status==='done'?'is-done':''}">
+    <button class="plus ${on?'on':''}" onclick="plusOne('${r.id}')" ${r.private||pending?'disabled':''} title="อยากดูด้วย"><b>▲</b><span>${r.plus}</span></button>
+    <div class="rq-body">
+      <div class="rq-tags"><span class="tag2">${esc(REQ_KINDS[r.kind]||'')}</span><span class="rq-st ${cls}">${st}</span>
+        ${pending?'<span class="rq-st st-new">⏳ รอทีมงานตรวจ (เห็นเฉพาะคุณ)</span>':''}${r.private?'<span class="rq-st st-new">🔒 ส่วนตัว</span>':''}</div>
+      <h4>${esc(r.title)}</h4>${r.detail?`<p>${esc(r.detail)}</p>`:''}
+      <small class="muted">${esc(r.name||'ไม่ระบุชื่อ')} · ${thDate(r.date)}</small>
+      ${r.reply||safeUrl(r.link)?`<div class="rq-reply"><b>ทีมงาน:</b> ${esc(r.reply||'')}${safeUrl(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">▶ ดูคลิป</a>`:''}</div>`:''}
+    </div></article>`;
+}
+function plusOne(id){
+  const r = DB.requests.find(x=>x.id===id); if(!r || r.private || !r.approved) return;
+  if(ME.plus[id]){ r.plus--; delete ME.plus[id] } else { r.plus++; ME.plus[id]=1 }
+  save(); saveMe(); renderRequests();
+}
+function submitRequest(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const r = {id:uid(), kind:d.kind, title:(d.title||'').trim(), detail:(d.detail||'').trim(), name:(d.name||'').trim(),
+             date:ymd(new Date()), plus:0, status:'new', reply:'', link:'', approved:false, private:d.kind==='feedback'};
+  if(!r.title) return;
+  DB.requests.push(r); ME.mine.push(r.id); save(); saveMe(); e.target.reset(); renderRequests();
+  toast(r.private ? 'ส่ง feedback แล้ว ขอบคุณครับ' : 'ส่งแล้ว — ขึ้นบอร์ดหลังทีมงานตรวจ');
+}
+
+/* ================= Admin ================= */
+let tab='live', editId=null;
+function openAdmin(){ $('#drawer').classList.add('open'); adminTab(tab) }
+function closeAdmin(){ $('#drawer').classList.remove('open') }
+function adminTab(t){
+  tab=t; editId=null;
+  document.querySelectorAll('.drawer-tabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  ({live:adminLive, content:adminContent, polls:adminPolls, requests:adminRequests, data:adminData})[t]();
+}
+const opts = (o,sel) => Object.entries(o).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${v}</option>`).join('');
+
+function adminLive(){
+  const r = DB.schedule.find(x=>x.id===editId) || {date:selDay,start:'20:00',end:'22:00',cat:'game'};
+  $('#adminBody').innerHTML = `
+    <div class="note">Mockup: ข้อมูลเก็บใน browser นี้เท่านั้น (localStorage) — เวอร์ชันจริงควรต่อ Google Sheet / ฐานข้อมูล</div>
+    <form class="form" onsubmit="saveLive(event)">
+      <div><label>ชื่อสตรีมเมอร์</label><input name="name" required value="${esc(r.name)}"></div>
+      <div><label>หมวด</label><select name="cat">${opts(CATS,r.cat)}</select></div>
+      <div class="full"><label>หัวข้อไลฟ์</label><input name="title" required value="${esc(r.title)}"></div>
+      <div class="full"><label>วันที่</label><input type="date" name="date" required value="${esc(r.date)}"></div>
+      <div><label>เริ่ม</label><input type="time" name="start" required value="${esc(r.start)}"></div>
+      <div><label>จบ</label><input type="time" name="end" required value="${esc(r.end)}"></div>
+      <div class="full"><label>ลิงก์ไลฟ์ (YouTube)</label><input name="url" placeholder="https://youtube.com/live/..." value="${esc(r.url)}"></div>
+      <div class="full" style="display:flex;gap:8px"><button class="btn btn-primary">${editId?'บันทึกการแก้ไข':'+ เพิ่มไลฟ์'}</button>${editId?'<button type="button" class="btn" onclick="editId=null;adminLive()">ยกเลิก</button>':''}</div>
+    </form>
+    <div class="alist">${[...DB.schedule].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(x=>`
+      <div class="aitem"><div><b>${esc(x.name)}</b> · ${esc(x.title)}<small>${thDate(x.date)} ${esc(x.start)}–${esc(x.end)} · ${esc(CATS[x.cat])}</small></div>
+      <div class="act"><button class="btn btn-sm" onclick="editId='${x.id}';adminLive()">แก้</button><button class="btn btn-sm" onclick="del('schedule','${x.id}')">ลบ</button></div></div>`).join('')}</div>`;
+}
+function saveLive(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  if(editId) Object.assign(DB.schedule.find(x=>x.id===editId), d); else DB.schedule.push({id:uid(),...d});
+  save(); selDay=d.date; renderLive(); editId=null; adminLive(); toast('บันทึกตารางไลฟ์แล้ว');
+}
+
+function adminContent(){
+  const c = DB.content.find(x=>x.id===editId) || {cat:'anime',type:'video',date:ymd(new Date())};
+  $('#adminBody').innerHTML = `
+    <div class="note">วางลิงก์ YouTube (video / shorts / youtu.be) ระบบจะดึง thumbnail ให้อัตโนมัติ</div>
+    <form class="form" onsubmit="saveContent(event)">
+      <div class="full"><label>ชื่อคอนเทนต์</label><input name="title" required value="${esc(c.title)}"></div>
+      <div><label>หมวดหมู่</label><select name="cat">${opts(CATS,c.cat)}</select></div>
+      <div><label>ประเภท</label><select name="type">${opts(TYPES,c.type)}</select></div>
+      <div class="full"><label>ลิงก์ YouTube (วิดีโอ) / ลิงก์โพสต์ต้นฉบับ (ไม่บังคับ)</label><input name="yt" placeholder="https://youtu.be/... หรือ https://facebook.com/..." value="${esc(c.yt)}"></div>
+      <div class="full"><label>รูปภาพปก (URL, ไม่บังคับ — ใช้กับโพสต์)</label><input name="img" placeholder="https://..." value="${esc(c.img)}"></div>
+      <div class="full"><label>วันที่ลง</label><input type="date" name="date" required value="${esc(c.date)}"></div>
+      <div class="full"><label>คำอธิบาย / เนื้อหาโพสต์ (ขึ้นบรรทัดใหม่ได้)</label><textarea name="desc" rows="5">${esc(c.desc)}</textarea></div>
+      <div class="full" style="display:flex;gap:8px"><button class="btn btn-primary">${editId?'บันทึกการแก้ไข':'+ เพิ่มคอนเทนต์'}</button>${editId?'<button type="button" class="btn" onclick="editId=null;adminContent()">ยกเลิก</button>':''}</div>
+    </form>
+    <div class="alist">${[...DB.content].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
+      <div class="aitem"><div><b>${esc(x.title)}</b><small>${thDate(x.date)} · ${esc(CATS[x.cat])} · ${esc(TYPES[x.type])}${ytId(x.yt)?' · ✓ YouTube':''}</small></div>
+      <div class="act"><button class="btn btn-sm" onclick="editId='${x.id}';adminContent()">แก้</button><button class="btn btn-sm" onclick="del('content','${x.id}')">ลบ</button></div></div>`).join('')}</div>`;
+}
+function saveContent(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  if(editId) Object.assign(DB.content.find(x=>x.id===editId), d); else DB.content.push({id:uid(),...d});
+  save(); renderContent(); editId=null; adminContent(); toast('บันทึกคอนเทนต์แล้ว');
+}
+function del(col,id){ DB[col]=DB[col].filter(x=>x.id!==id); save(); renderLive(); renderContent(); adminTab(tab); toast('ลบแล้ว') }
+
+function adminPolls(){
+  $('#adminBody').innerHTML = `
+    <div class="note">สร้างโพลใหม่ · ตัวเลือกพิมพ์บรรทัดละ 1 รายการ · ตัวเลือกที่คนดูเสนอจะขึ้นด้านล่างให้อนุมัติ</div>
+    <form class="form" onsubmit="savePoll(event)">
+      <div class="full"><label>หัวข้อโพล</label><input name="title" required></div>
+      <div class="full"><label>คำอธิบาย</label><input name="desc"></div>
+      <div><label>หมวด</label><select name="cat">${opts(CATS,'game')}</select></div>
+      <div><label>เลือกได้กี่ตัวเลือก</label><select name="max"><option>1</option><option>2</option><option>3</option></select></div>
+      <div><label>ปิดโหวตวันที่</label><input type="date" name="closes" required value="${ymd(addDays(new Date(),7))}"></div>
+      <div><label>แสดงผลโหวต</label><select name="show"><option value="live">หลังโหวต (สด)</option><option value="closed">เมื่อปิดโหวต</option></select></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="allowSuggest" checked style="width:auto"> ให้คนดูเสนอตัวเลือกได้ (อนุมัติก่อนขึ้น)</label></div>
+      <div class="full"><label>ตัวเลือก (บรรทัดละ 1)</label><textarea name="options" rows="4" required></textarea></div>
+      <div class="full"><button class="btn btn-primary">+ เปิดโพล</button></div>
+    </form>
+    <div class="alist">${DB.polls.map(p=>{
+      const ok = p.options.filter(o=>o.approved), pend = p.options.filter(o=>!o.approved), tot = ok.reduce((n,o)=>n+o.votes,0);
+      return `<div class="aitem" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;justify-content:space-between;gap:8px"><div><b>${esc(p.title)}</b><small>${pollOpen(p)?'🟢 เปิด':'⚫ ปิด'} · ปิด ${thDate(p.closes)} · ${tot} โหวต · ${ok.length} ตัวเลือก</small></div>
+          <div class="act"><button class="btn btn-sm" onclick="togglePoll('${p.id}')">${p.open?'ปิดโพล':'เปิดโพล'}</button><button class="btn btn-sm" onclick="delPoll('${p.id}')">ลบ</button></div></div>
+        ${pend.length?`<small style="color:var(--orange2);margin-top:8px">รออนุมัติ ${pend.length} ตัวเลือก</small>`+pend.map(o=>`<div class="aitem" style="margin-top:6px"><span>${esc(o.label)}</span><div class="act"><button class="btn btn-sm" onclick="approveOpt('${p.id}','${o.id}',true)">✓ อนุมัติ</button><button class="btn btn-sm" onclick="approveOpt('${p.id}','${o.id}',false)">✕</button></div></div>`).join(''):''}
+      </div>`}).join('')}</div>`;
+}
+function savePoll(e){
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const options = d.options.split('\n').map(x=>x.trim()).filter(Boolean).map(label=>({id:uid(), label, votes:0, approved:true}));
+  if(options.length < 2) return toast('ใส่ตัวเลือกอย่างน้อย 2 รายการ');
+  DB.polls.unshift({id:uid(), title:d.title, desc:d.desc, cat:d.cat, max:+d.max, closes:d.closes, show:d.show, allowSuggest:!!d.allowSuggest, open:true, options});
+  save(); renderPolls(); adminPolls(); toast('เปิดโพลแล้ว');
+}
+function togglePoll(id){ const p=DB.polls.find(x=>x.id===id); p.open=!p.open; save(); renderPolls(); adminPolls() }
+function delPoll(id){ DB.polls=DB.polls.filter(x=>x.id!==id); save(); renderPolls(); adminPolls(); toast('ลบโพลแล้ว') }
+function approveOpt(pid, oid, ok){
+  const p = DB.polls.find(x=>x.id===pid);
+  if(ok) p.options.find(o=>o.id===oid).approved = true; else p.options = p.options.filter(o=>o.id!==oid);
+  save(); renderPolls(); adminPolls(); toast(ok?'อนุมัติแล้ว':'ลบตัวเลือกแล้ว');
+}
+function adminRequests(){
+  const waiting = r => !r.approved && !r.private;
+  const list = [...DB.requests].sort((a,b)=>waiting(b)-waiting(a) || b.date.localeCompare(a.date));
+  const ST = Object.fromEntries(Object.entries(RQ_STATUS).map(([k,v])=>[k,v[0]]));
+  $('#adminBody').innerHTML = `
+    <div class="note">Request ใหม่ต้องกด "อนุมัติ" ก่อนขึ้นบอร์ด · เปลี่ยนสถานะ + ตอบกลับได้ · Feedback (🔒) เห็นเฉพาะทีมงาน</div>
+    <div class="alist">${list.map(r=>`<div class="aitem" style="flex-direction:column;align-items:stretch;gap:8px">
+      <div style="display:flex;justify-content:space-between;gap:8px"><div><b>${esc(r.title)}</b>
+        <small>${esc(REQ_KINDS[r.kind]||'')} · ▲${r.plus} · ${esc(r.name||'ไม่ระบุชื่อ')} · ${thDate(r.date)}${r.private?' · 🔒 feedback':waiting(r)?' · ⏳ รออนุมัติ':''}</small>
+        ${r.detail?`<small>${esc(r.detail)}</small>`:''}</div>
+        <div class="act">${waiting(r)?`<button class="btn btn-sm btn-primary" onclick="approveReq('${r.id}')">อนุมัติ</button>`:''}<button class="btn btn-sm" onclick="delReq('${r.id}')">ลบ</button></div></div>
+      <form class="form" style="margin:0" onsubmit="saveReq(event,'${r.id}')">
+        <div><select name="status">${opts(ST, r.status)}</select></div>
+        <div><input name="link" placeholder="ลิงก์คลิป (ถ้าทำแล้ว)" value="${esc(r.link)}"></div>
+        <div class="full"><input name="reply" placeholder="ข้อความตอบกลับ" value="${esc(r.reply)}"></div>
+        <div class="full"><button class="btn btn-sm">บันทึก</button></div>
+      </form></div>`).join('')}</div>`;
+}
+function approveReq(id){ DB.requests.find(x=>x.id===id).approved = true; save(); renderRequests(); adminRequests(); toast('ขึ้นบอร์ดแล้ว') }
+function delReq(id){ DB.requests = DB.requests.filter(x=>x.id!==id); save(); renderRequests(); adminRequests(); toast('ลบแล้ว') }
+function saveReq(e, id){
+  e.preventDefault();
+  Object.assign(DB.requests.find(x=>x.id===id), Object.fromEntries(new FormData(e.target)));
+  save(); renderRequests(); adminRequests(); toast('บันทึกแล้ว');
+}
+
+function adminData(){
+  $('#adminBody').innerHTML = `
+    <div class="note">โหมดสาธิต: ข้อมูลทั้งหมดเก็บใน browser นี้</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn" onclick="if(confirmReset())resetData()">↺ รีเซ็ตข้อมูลตัวอย่าง</button>
+    </div>`;
+}
+let resetArmed=false;
+function confirmReset(){ if(resetArmed) return true; resetArmed=true; toast('กดอีกครั้งเพื่อยืนยัน'); setTimeout(()=>resetArmed=false,3000); return false }
+function resetData(){ resetArmed=false; DB=seed(); save(); ME={votes:{},plus:{},mine:[]}; saveMe(); renderLive(); renderContent(); renderPolls(); renderRequests(); toast('รีเซ็ตแล้ว') }
+
 /* ================= Router (หลายหน้าในไฟล์เดียว) ================= */
 function route(){
   const h = location.hash;
   let el = null; try{ el = h && !h.startsWith('#/') ? document.querySelector(h) : null }catch(e){}
-  const page = h.startsWith('#/about') || el?.closest('#view-about') ? 'about' : 'home';
+  const page = h.startsWith('#/about') || el?.closest('#view-about') ? 'about'
+             : h.startsWith('#/vote') || el?.closest('#view-vote') ? 'vote' : 'home';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+page));
   document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on', a.dataset.route===page));
   $('#menu').classList.remove('open');
-  document.title = page==='about' ? 'About Us — หลังเขาbois' : 'หลังเขาbois';
+  document.title = {about:'About Us — หลังเขาbois', vote:'โหวต & Request — หลังเขาbois', home:'หลังเขาbois'}[page];
+  if(page==='vote'){ renderPolls(); renderRequests() }
   if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));
   else window.scrollTo(0,0);
   if(page==='about') animateAbout();
@@ -1277,8 +1697,15 @@ $('#fxToggle').addEventListener('click', ()=>setFx(!fxOn));
 
 route();
 $('#search').addEventListener('input', renderContent);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal() } });
-renderLive(); renderContent();
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeAdmin() } });
+renderLive(); renderContent(); renderPolls(); renderRequests();
+/* ปุ่มหลังบ้าน: แสดงเมื่อเปิดไฟล์ในเครื่อง หรือเข้าลิงก์ ?admin=1 (จำไว้จนปิดแท็บ, ?admin=0 = ซ่อน) */
+(function(){
+  const q = new URLSearchParams(location.search).get('admin');
+  let on = location.protocol === 'file:' || q === '1';
+  try{ if(q==='1') sessionStorage.setItem('hk_admin','1'); if(q==='0') sessionStorage.removeItem('hk_admin'); on = on || sessionStorage.getItem('hk_admin')==='1' }catch(e){}
+  $('#adminBtn').hidden = !on;
+})();
 setInterval(renderLive, 60*1000);   // อัปเดตสถานะ LIVE ทุกนาที
 </script>
 </body>
